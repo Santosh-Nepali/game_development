@@ -34,12 +34,13 @@
         Collect treasures - Reach your target<br />
         Beat the clock - Level Up!
       </p>
-
-      <img
-        class="start-game-button"
-        src="{{ url_for('static', filename='assets/images/buttons/start_game.png') }}"
-        alt="Start Game"
-      />
+      <a href="{{url_for('gameMain')}}">
+        <img
+          class="start-game-button"
+          src="{{ url_for('static', filename='assets/images/buttons/start_game.png') }}"
+          alt="Start Game"
+        />
+      </a>
 
       <div class="secondary-buttons">
         <img

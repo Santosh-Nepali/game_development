@@ -25,11 +25,13 @@ def create_users_file():
             json.dump([], file)
 
 
+# rendering the signup page
 @app.route("/signup", methods=["GET"])
 def signup_page():
     return render_template("signup.html")
 
 
+# here user enter value are checked and store into json files
 @app.route("/signupUser", methods=["POST"])
 def signupUser():
     data = request.get_json()
@@ -71,9 +73,6 @@ def signupUser():
         jsonify({"success": True, "message": f"Welcome to the mine, {first_name}!"}),
         201,
     )
-
-
-# return render_template("signup.html")
 
 
 @app.route("/overgame")
@@ -121,6 +120,11 @@ def highscore():
 @app.route("/level2")
 def level2():
     return render_template("level2.html")
+
+
+@app.route("/gameMain")
+def gameMain():
+    return render_template("gameMain.html")
 
 
 if __name__ == "__main__":

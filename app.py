@@ -1,7 +1,11 @@
-from flask import Flask, request, render_template, jsonify, json
+from flask import Flask, request, render_template, jsonify, json, session
 import os
+import json
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+
+USERS_FILE = "users.json"  # File used for storing player sigup information
 
 
 @app.route("/")
@@ -14,14 +18,68 @@ def login():
     return render_template("login.html")
 
 
-@app.route("/signup")
-def signup():
+# creating JSON file if it does not exist
+def create_users_file():
+    if not os.path.exists(USERS_FILE):
+        with open(USERS_FILE, "w") as file:
+            json.dump([], file)
+
+
+@app.route("/signup", methods=["GET"])
+def signup_page():
     return render_template("signup.html")
+
+
+@app.route("/signupUser", methods=["POST"])
+def signupUser():
+    data = request.get_json()
+    first_name = data.get("firstName")
+    email = data.get("email")
+    password = data.get("password")
+    if not first_name or not email or not password:
+        return jsonify({"success": False, "message": "All fields are required."}), 400
+    create_users_file()
+
+    # Check whether email already exists
+    with open("users.json", "r") as file:
+        users = json.load(file)
+
+    for user in users:
+        if user["email"].lower() == email.lower():
+            return (
+                jsonify(
+                    {"success": False, "message": "This email is already registered."}
+                ),
+                409,
+            )
+
+    # Create new user
+    new_user = {
+        "id": len(users) + 1,
+        "firstName": first_name,
+        "email": email,
+        "password": generate_password_hash(password),
+    }
+
+    users.append(new_user)
+
+    # Save users into JSON file
+    with open(USERS_FILE, "w") as file:
+        json.dump(users, file, indent=4)
+
+    return (
+        jsonify({"success": True, "message": f"Welcome to the mine, {first_name}!"}),
+        201,
+    )
+
+
+# return render_template("signup.html")
 
 
 @app.route("/overgame")
 def overgame():
     return render_template("gameover.html")
+
 
 @app.route("/")
 def index():
@@ -37,6 +95,7 @@ def main_menu():
 def highscores():
     return render_template("highscore.html")
 
+
 @app.route("/api/login", methods=["POST"])
 def api_login():
     data = request.get_json()
@@ -46,25 +105,24 @@ def api_login():
 
     print("Login attempt:", email)
 
-    return jsonify({
-        "success": True,
-        "message": "Login request received!"
-    })
+    return jsonify({"success": True, "message": "Login request received!"})
+
 
 @app.route("/help")
 def help_page():
     return render_template("help.html")
 
+
 @app.route("/highscore")
 def highscore():
     return render_template("highscore.html")
+
 
 @app.route("/level2")
 def level2():
     return render_template("level2.html")
 
+
 if __name__ == "__main__":
+    create_users_file()
     app.run(host="127.0.0.1", port=3000, debug=True, use_reloader=True)
-
-
-

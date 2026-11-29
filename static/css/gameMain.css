@@ -354,3 +354,42 @@ dialog button {
   font-weight: 900;
 }
 
+/* Css for game board by santosh*/
+#gameBoard {
+    position: relative;
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+}
+
+#hookAnchor {
+    position: absolute;
+    top: 250px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    z-index: 10;
+}
+
+#rope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 5px;
+    background: #333;
+    transform-origin: left center;
+}
+
+#hook {
+    position: absolute;
+    left: 0;
+    top: -15px;
+    font-size: 30px;
+    transform: translate(-50%, -50%);
+}
+
+.mine {
+    position: absolute;
+    font-size: 40px;
+}

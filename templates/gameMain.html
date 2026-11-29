@@ -201,11 +201,31 @@
         src="{{url_for('static', filename='assets/images/hook1.png')}}"
         alt="Hook"
       />
-      <div
-        class="mine"
-        id="mine"
-        aria-label="Empty underground play area"
-      ></div>
+      <div id="gameBoard">
+        <!--    <div
+          class="mine"
+          id="mine"
+          aria-label="Empty underground play area"
+        ></div> -->
+        <!-- Rope starts here -->
+        <div id="hookAnchor">
+          <div id="rope"></div>
+          <div id="hook">🪝</div>
+        </div>
+
+        <!-- Examples of mines -->
+        <div class="mine" data-value="100" style="left: 300px; top: 450px">
+          💎
+        </div>
+
+        <div class="mine" data-value="50" style="left: 600px; top: 550px">
+          🪨
+        </div>
+      </div>
+
+      <!-- here we need to implement score -->
+      <!-- <p>Score: <span id="score">0</span></p> -->
+
       <output class="toast" id="toast" aria-live="polite"> </output>
     </main>
     <dialog id="pause-menu">

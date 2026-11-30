@@ -39,3 +39,11 @@ AJAX login handling and Flask integration. Updated the Main Menu layout and conn
 
 ## Login Verification Implemented and Tested (30.11.2026), Gökhan Korkmaz
 Implemented Login verification with Flask and `users.json`. Tested successful and unsuccessful login attempts.
+
+## Forgot Password Functionality Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
+Implemented Forgot Password functionality using Flask, AJAX, and users.json. Users can verify their email address and set a new password. The new password is hashed before being stored. Tested the complete password reset flow successfully, including login with the new password and rejection of the old password.
+
+## Forgot Password Functionality and Page Styling Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
+Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.

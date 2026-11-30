@@ -36,3 +36,6 @@ The FE of pages mentioned above done and pushed for review. The changes will be 
 ## Login and Main Menu Renewed (26.11.2026), Gökhan Korkmaz
 Renewed the Login and Main Menu pages according to the game prototype. Implemented the Login page with dedicated CSS and JavaScript files, 
 AJAX login handling and Flask integration. Updated the Main Menu layout and connected the required navigation.
+
+## Login Verification Implemented and Tested (30.11.2026), Gökhan Korkmaz
+Implemented Login verification with Flask and `users.json`. Tested successful and unsuccessful login attempts.

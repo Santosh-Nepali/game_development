@@ -94,7 +94,7 @@ def main_menu():
 def highscores():
     return render_template("highscore.html")
 
-
+# Login API: receives the email and password submitted from the login page
 @app.route("/api/login", methods=["POST"])
 def api_login():
     data = request.get_json()
@@ -102,10 +102,36 @@ def api_login():
     email = data.get("email")
     password = data.get("password")
 
-    print("Login attempt:", email)
+    # Make sure both required login fields were provided
+    if not email or not password:
+        return jsonify({
+            "success": False,
+            "message": "Email and password are required"
+        }), 400
 
-    return jsonify({"success": True, "message": "Login request received!"})
+    # Make sure the users file exists before trying to read registered users
+    create_users_file()
 
+    # Read the registered users from the JSON file
+    with open(USERS_FILE, "r") as file:
+        users = json.load(file)
+
+    # Find the user account matching the submitted email
+    for user in users:
+        if user["email"].lower() == email.lower():
+
+            # Compare the submitted password with the stored password hash
+            if check_password_hash(user["password"], password):
+                return jsonify({
+                    "success": True,
+                    "message": "Login successful!"
+                })
+
+    # Return the same error for an unknown email or incorrect password
+    return jsonify({
+        "success": False,
+        "message": "Invalid email or password"
+    }), 401
 
 @app.route("/help")
 def help_page():

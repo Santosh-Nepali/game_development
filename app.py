@@ -211,6 +211,28 @@ def highscore():
     return render_template("highscore.html")
 
 
+# reads  JSON file, sorts players by score, and returns the top 10.
+@app.route("/top_10")
+def top_10():
+    with open(USERS_FILE, "r") as file:
+        users = json.load(file)
+
+    top_users = sorted(users, key=lambda user: int(user.get("score", 0)), reverse=True)[
+        :10
+    ]
+
+    return {
+        "top_users": [
+            {
+                "name": f"{user.get('firstName', '')} {user.get('lastName', '')}".strip(),
+                "score": user.get("score", 0),
+                "coins": user.get("coins", 0),
+            }
+            for user in top_users
+        ]
+    }
+
+
 @app.route("/gameMain")
 def gameMain():
     return render_template("gameMain.html")

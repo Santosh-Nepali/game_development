@@ -2,10 +2,10 @@
 // Game state and display values.
 const initialState = {
   coins: 850,
-  bombs: 3,
+  bombs: 1,
   winch: 1,
   hook: 1,
-  time: 80,
+  time: 90,
   paused: false,
 };
 
@@ -13,6 +13,7 @@ const state = { ...initialState };
 const element = (id) => document.getElementById(id);
 let timerStarted = false;
 let toastTimeout;
+let dynamiteMode = false;
 
 function render() {
   element("coins").textContent = state.coins;
@@ -36,7 +37,7 @@ function showMessage(text) {
 // Shop and inventory controls.
 function buy(item) {
   const prices = {
-    bomb: 300,
+    bomb: 200,
     winch: 600 * state.winch,
     hook: 400 * state.hook,
   };
@@ -63,9 +64,17 @@ function buy(item) {
 document.querySelectorAll("[data-buy]").forEach((button) => {
   button.addEventListener("click", () => buy(button.dataset.buy));
 });
-element("use").addEventListener("click", () =>
-  showMessage("No targets in the mine yet"),
-);
+
+// Checks dynamite inventory and allows the player to select an explosion location
+element("use").addEventListener("click", () => {
+  if (state.bombs <= 0) {
+    showMessage("No dynamite available!");
+    return;
+  }
+
+  dynamiteMode = true;
+  showMessage("Click a location in the minefield!");
+});
 
 // Pause, settings and restart.
 function openMenu(id) {
@@ -94,6 +103,7 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 element("restart").addEventListener("click", () => {
   Object.assign(state, initialState);
   timerStarted = false;
+  dynamiteMode = false;
   render();
   closeMenu("pause-menu");
 });
@@ -163,15 +173,91 @@ function getStartPosition() {
   startY = anchorRect.top - boardRect.top;
 }
 
-// Click a mine to aim
+
+// Creates an explosion and destroys rocks and TNT within a 150px radius
+function explode(x, y) {
+  const explosionRadius = 150;
+  const boardRect = board.getBoundingClientRect();
+
+  // Create the visual explosion
+  const explosion = document.createElement("div");
+
+  Object.assign(explosion.style, {
+    position: "absolute",
+    left: `${x}px`,
+    top: `${y}px`,
+    width: `${explosionRadius * 2}px`,
+    height: `${explosionRadius * 2}px`,
+    border: "4px solid orange",
+    borderRadius: "50%",
+    backgroundColor: "rgba(255, 100, 0, 0.25)",
+    transform: "translate(-50%, -50%)",
+    pointerEvents: "none",
+    zIndex: "1000",
+  });
+
+  board.appendChild(explosion);
+
+  // Find rocks and TNT inside the explosion radius
+  const objects = board.querySelectorAll(".mine.rock, .mine.tnt");
+  let destroyed = 0;
+
+  objects.forEach((object) => {
+    const rect = object.getBoundingClientRect();
+
+    const objectX = rect.left + rect.width / 2 - boardRect.left;
+    const objectY = rect.top + rect.height / 2 - boardRect.top;
+
+    const distance = Math.hypot(objectX - x, objectY - y);
+
+    if (distance <= explosionRadius) {
+      object.remove();
+      destroyed++;
+    }
+  });
+
+  // Remove the explosion visual after 500 milliseconds
+  setTimeout(() => explosion.remove(), 500);
+
+  showMessage(`${destroyed} objects destroyed!`);
+}
+
+
+// Handles dynamite placement and normal hook targeting.
 board.addEventListener("click", function (event) {
+  const boardRect = board.getBoundingClientRect();
+
+  // Check whether the player is placing dynamite.
+  if (dynamiteMode) {
+    const x = event.clientX - boardRect.left;
+    const y = event.clientY - boardRect.top;
+
+    // Make sure the click is inside the minefield.
+    const insideMinefield =
+      x >= boardRect.width * 0.05 &&
+      x <= boardRect.width * 0.95 &&
+      y >= boardRect.height * 0.38 &&
+      y <= boardRect.height * 0.97;
+
+    if (!insideMinefield) {
+      showMessage("Choose a location in the minefield!");
+      return;
+    }
+
+    dynamiteMode = false;
+    state.bombs -= 1;
+    render();
+
+    explode(x, y);
+    return;
+  }
+
+  // Keep the existing hook targeting functionality.
   if (stateHook !== "idle") return;
 
   const mine = event.target.closest(".mine");
-
   if (!mine) return;
 
-  const boardRect = board.getBoundingClientRect();
   const mineRect = mine.getBoundingClientRect();
 
   getStartPosition();
@@ -182,6 +268,7 @@ board.addEventListener("click", function (event) {
   angle = Math.atan2(mineY - startY, mineX - startX);
 });
 
+  
 // Launch rope using Spacebar
 document.addEventListener("keydown", function (event) {
   if (event.code === "KeyC" && stateHook === "idle") {

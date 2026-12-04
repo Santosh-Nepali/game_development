@@ -114,7 +114,7 @@
           alt=""
           aria-hidden="true"
         />
-        <span class="count" id="bombs"> x3 </span>
+        <span class="count" id="bombs"> x1 </span>
         <button class="use" id="use">
           <img
             data-asset="use_buttons"
@@ -130,7 +130,7 @@
             src="{{url_for('static', filename='assets/images/boards/level_board.png')}}"
             alt="LEVEL"
           />
-          <div class="value" id="level">4</div>
+          <div class="value" id="level">1</div>
         </div>
         <div class="stat">
           <img
@@ -146,7 +146,7 @@
             src="{{url_for('static', filename='assets/images/boards/target_board.png')}}"
             alt="TARGET"
           />
-          <div class="value" id="target">3000</div>
+          <div class="value" id="target">700</div>
         </div>
         <div class="stat">
           <img
@@ -162,7 +162,7 @@
             src="{{url_for('static', filename='assets/images/boards/time_board.png')}}"
             alt="TIME"
           />
-          <div class="value" id="time">01:20</div>
+          <div class="value" id="time">01:30</div>
         </div>
       </section>
       <nav class="tools">
@@ -214,11 +214,11 @@
         </div>
 
         <!-- Examples of mines -->
-        <div class="mine" data-value="100" style="left: 300px; top: 450px">
+        <div class="mine diamond" data-value="100" style="left: 300px; top: 450px">
           💎
         </div>
 
-        <div class="mine" data-value="50" style="left: 600px; top: 550px">
+        <div class="mine rock" data-value="50" style="left: 600px; top: 550px">
           🪨
         </div>
       </div>

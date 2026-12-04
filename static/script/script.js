@@ -19,7 +19,7 @@ if (signupForm) {
   signupForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    // when backend implmented we will process the data
+    // backend data processing
     const firstName = document.querySelector("#firstName").value.trim();
     const lastName = document.querySelector("#lastName").value.trim();
     const email = document.querySelector("#email").value.trim();
@@ -35,6 +35,8 @@ if (signupForm) {
           lastName: lastName,
           email: email,
           password: password,
+          //score: 0,
+          //coins: 0,
         }),
       });
 

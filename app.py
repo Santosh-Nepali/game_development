@@ -28,8 +28,9 @@ def forgot_password():
 # creating JSON file if it does not exist
 def create_users_file():
     if not os.path.exists(USERS_FILE):
+
         with open(USERS_FILE, "w") as file:
-            json.dump([], file)
+            json.dump([], file, indent=4)
 
 
 # rendering the signup page
@@ -38,7 +39,7 @@ def signup_page():
     return render_template("signup.html")
 
 
-# here user enter value are checked and store into json files
+#  values from Signup page are checked and store into json files
 @app.route("/signupUser", methods=["POST"])
 def signupUser():
     data = request.get_json()
@@ -46,11 +47,13 @@ def signupUser():
     last_name = data.get("lastName")
     email = data.get("email")
     password = data.get("password")
+    # score = data.get("score")
+    # coins = data.get("coins")
     if not first_name or not last_name or not email or not password:
         return jsonify({"success": False, "message": "All fields are required."}), 400
     create_users_file()
 
-    # Check whether email already exists
+    # Checking  whether email already exists
     with open("users.json", "r") as file:
         users = json.load(file)
 
@@ -63,13 +66,15 @@ def signupUser():
                 409,
             )
 
-    # Create new user
+    # Creating detail of New Player
     new_user = {
         "id": len(users) + 1,
         "firstName": first_name,
         "lastName": last_name,
         "email": email,
         "password": generate_password_hash(password),
+        "score": 0,
+        "coins": 0,
     }
 
     users.append(new_user)

@@ -12,10 +12,12 @@ USERS_FILE = "users.json"  # File used for storing player sigup information
 def home():
     return render_template("index.html")
 
+
 # rendering the login page
 @app.route("/login")
 def login():
     return render_template("login.html")
+
 
 # rendering the forgot password page
 @app.route("/forgotPassword")
@@ -41,9 +43,10 @@ def signup_page():
 def signupUser():
     data = request.get_json()
     first_name = data.get("firstName")
+    last_name = data.get("lastName")
     email = data.get("email")
     password = data.get("password")
-    if not first_name or not email or not password:
+    if not first_name or not last_name or not email or not password:
         return jsonify({"success": False, "message": "All fields are required."}), 400
     create_users_file()
 
@@ -64,6 +67,7 @@ def signupUser():
     new_user = {
         "id": len(users) + 1,
         "firstName": first_name,
+        "lastName": last_name,
         "email": email,
         "password": generate_password_hash(password),
     }
@@ -89,6 +93,7 @@ def overgame():
 def index():
     return render_template("index.html")
 
+
 # rendering the main menu page
 @app.route("/main-menu")
 def main_menu():
@@ -98,6 +103,7 @@ def main_menu():
 @app.route("/highscores")
 def highscores():
     return render_template("highscore.html")
+
 
 # Login API: receives the email and password submitted from the login page
 @app.route("/api/login", methods=["POST"])
@@ -109,10 +115,10 @@ def api_login():
 
     # Make sure both required login fields were provided
     if not email or not password:
-        return jsonify({
-            "success": False,
-            "message": "Email and password are required"
-        }), 400
+        return (
+            jsonify({"success": False, "message": "Email and password are required"}),
+            400,
+        )
 
     # Make sure the users file exists before trying to read registered users
     create_users_file()
@@ -127,16 +133,10 @@ def api_login():
 
             # Compare the submitted password with the stored password hash
             if check_password_hash(user["password"], password):
-                return jsonify({
-                    "success": True,
-                    "message": "Login successful!"
-                })
+                return jsonify({"success": True, "message": "Login successful!"})
 
     # Return the same error for an unknown email or incorrect password
-    return jsonify({
-        "success": False,
-        "message": "Invalid email or password"
-    }), 401
+    return jsonify({"success": False, "message": "Invalid email or password"}), 401
 
 
 # Forgot password API: checks whether the submitted email belongs to a registered user
@@ -147,10 +147,7 @@ def forgot_password_api():
     email = data.get("email")
 
     if not email:
-        return jsonify({
-            "success": False,
-            "message": "Email is required"
-        }), 400
+        return jsonify({"success": False, "message": "Email is required"}), 400
 
     create_users_file()
 
@@ -159,15 +156,10 @@ def forgot_password_api():
 
     for user in users:
         if user["email"].lower() == email.lower():
-            return jsonify({
-                "success": True,
-                "message": "Email found"
-            })
+            return jsonify({"success": True, "message": "Email found"})
 
-    return jsonify({
-        "success": False,
-        "message": "Email not found"
-    }), 404
+    return jsonify({"success": False, "message": "Email not found"}), 404
+
 
 # Password reset API: updates the user's password with a new hash
 @app.route("/api/reset-password", methods=["POST"])
@@ -178,10 +170,12 @@ def reset_password():
     new_password = data.get("newPassword")
 
     if not email or not new_password:
-        return jsonify({
-            "success": False,
-            "message": "Email and new password are required"
-        }), 400
+        return (
+            jsonify(
+                {"success": False, "message": "Email and new password are required"}
+            ),
+            400,
+        )
 
     create_users_file()
 
@@ -196,15 +190,10 @@ def reset_password():
             with open(USERS_FILE, "w") as file:
                 json.dump(users, file, indent=4)
 
-            return jsonify({
-                "success": True,
-                "message": "Password reset successful!"
-            })
+            return jsonify({"success": True, "message": "Password reset successful!"})
 
-    return jsonify({
-        "success": False,
-        "message": "Email not found"
-    }), 404
+    return jsonify({"success": False, "message": "Email not found"}), 404
+
 
 # rendering the how to play page
 @app.route("/help")

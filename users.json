@@ -4,5 +4,12 @@
         "firstName": "test1",
         "email": "test@test.com",
         "password": "scrypt:32768:8:1$NA6WvVhBPQyYJ6eY$8b9744edb54c9ec3b738b3f5a0333391aed09e0ef787f9d1d42d49a6250d3e3492c51892d9c9bdb95ee4470c1a080766f81d086d6632dd9184027d340cd4b019"
+    },
+    {
+        "id": 2,
+        "firstName": "santosh",
+        "lastName": "Nepali",
+        "email": "s@s.com",
+        "password": "scrypt:32768:8:1$N1qjG98ZbY0hkIMQ$15908306b4170b7bf8942ecb19ecbfa3e9b73374c140ae7ac10de39cc3797b5f0bbfd1152a635c9f35001c9786b1033cc7306e788d7f98889912b716cc8d0d0f"
     }
 ]

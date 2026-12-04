@@ -21,6 +21,7 @@ if (signupForm) {
 
     // when backend implmented we will process the data
     const firstName = document.querySelector("#firstName").value.trim();
+    const lastName = document.querySelector("#lastName").value.trim();
     const email = document.querySelector("#email").value.trim();
     const password = document.querySelector("#password").value;
     try {
@@ -31,6 +32,7 @@ if (signupForm) {
         },
         body: JSON.stringify({
           firstName: firstName,
+          lastName: lastName,
           email: email,
           password: password,
         }),

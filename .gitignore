@@ -1,7 +1,5 @@
 .venv/
 # users username and password
-users.json
-
 
 # ignoring the file of testfolder
 test/

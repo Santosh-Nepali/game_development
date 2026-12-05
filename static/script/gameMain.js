@@ -364,7 +364,9 @@ function animateRope() {
 }
 
 animateRope();
-
+// ====================================
+// mineral pop codes starting here (santosh)
+//=====================================
 // Implementing random minerals spawning in empty spaces.
 const mineralImages = [
   { image: "/static/assets/images/small_gold.png", value: 25 },
@@ -376,16 +378,23 @@ const mineralImages = [
 ];
 
 function spawnMineral() {
-  const boardRect = board.getBoundingClientRect(); // calculating board size
+  //const boardRect = board.getBoundingClientRect(); // calculating board size
+  //current board dimensions
+  const boardWidth = board.clientWidth;
+  const boardHeight = board.clientHeight;
 
   const size = 40; // size of image mineral to disolay
-  const minY = boardRect.height * 0.38; // calculating minimum y axis
-  const maxY = boardRect.height - size; // calculating maximum y axix
 
+  // Mineral spawing boudaries
+  const minX = 0;
+  const maxX = Math.max(0, boardWidth - size);
+  const minY = Math.min(boardHeight * 0.6, boardHeight - size);
+  const maxY = Math.max(0, boardHeight - size);
+
+  //defining x axis and y axis values minimum 50 items
   const maxAttempts = 50;
-
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const x = Math.random() * (boardRect.width - size);
+    const x = minX + Math.random() * (maxX - minX);
     const y = minY + Math.random() * (maxY - minY);
 
     // Check whether another mineral is too close
@@ -398,13 +407,15 @@ function spawnMineral() {
 
     if (overlapping) continue;
 
+    // Selecting random minerals from the list
     const selected =
       mineralImages[Math.floor(Math.random() * mineralImages.length)];
 
+    // CREATING MINERAL IMAGE
     const mineral = document.createElement("img");
 
     mineral.src = selected.image;
-    mineral.className = "mine mineral";
+    mineral.className = "mine_mineral";
     mineral.dataset.value = selected.value;
 
     Object.assign(mineral.style, {
@@ -422,7 +433,7 @@ function spawnMineral() {
 }
 
 // Initial minerals
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 5; i++) {
   spawnMineral();
 }
 
@@ -430,8 +441,39 @@ for (let i = 0; i < 10; i++) {
 setInterval(() => {
   if (
     !state.paused &&
-    document.querySelectorAll("#gameBoard .mine").length < 40 // populating the minerals max less than 40
+    document.querySelectorAll(".mine").length < 30 // populating the minerals max less than 30
   ) {
     spawnMineral();
   }
 }, 2000);
+
+// Keep existing minerals inside the board after resizing
+window.addEventListener("resize", () => {
+  const size = 40;
+
+  const maxX = Math.max(0, board.clientWidth - size);
+  const maxY = Math.max(0, board.clientHeight - size);
+
+  const minY = Math.min(board.clientHeight * 0.43, maxY);
+
+  board.querySelectorAll(".mine").forEach((mine) => {
+    let x = parseFloat(mine.style.left);
+    let y = parseFloat(mine.style.top);
+
+    x = Math.max(0, Math.min(x, maxX));
+    y = Math.max(minY, Math.min(y, maxY));
+
+    mine.style.left = `${x}px`;
+    mine.style.top = `${y}px`;
+  });
+});
+
+// creating function when game ends
+function stopMineralSpawning() {
+  clearInterval(mineralInterval);
+
+  // we should include score and store them in json file when stopped
+}
+// ====================================
+// mineral pop codes ending here
+//=====================================

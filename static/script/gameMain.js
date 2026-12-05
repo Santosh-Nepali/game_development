@@ -415,7 +415,7 @@ function spawnMineral() {
     const mineral = document.createElement("img");
 
     mineral.src = selected.image;
-    mineral.className = "mine_mineral";
+    mineral.className = "mine mineral";
     mineral.dataset.value = selected.value;
 
     Object.assign(mineral.style, {
@@ -437,12 +437,19 @@ for (let i = 0; i < 5; i++) {
   spawnMineral();
 }
 
-// Automatically add minerals every 2 seconds
-setInterval(() => {
-  if (
-    !state.paused &&
-    document.querySelectorAll(".mine").length < 30 // populating the minerals max less than 30
-  ) {
+// Automatically add minerals every 2 seconds and stops when maximum is 30 miners
+const MAX_MINERALS = 30;
+
+const mineralInterval = setInterval(() => {
+  // Stop if maximum minerals are reached
+  if (board.querySelectorAll(".mine").length >= MAX_MINERALS) {
+    clearInterval(mineralInterval);
+    console.log("Maximum minerals reached. Spawning stopped!");
+    return;
+  }
+
+  // Generate minerals only when game is not paused
+  if (!state.paused) {
     spawnMineral();
   }
 }, 2000);
@@ -472,7 +479,7 @@ window.addEventListener("resize", () => {
 function stopMineralSpawning() {
   clearInterval(mineralInterval);
 
-  // we should include score and store them in json file when stopped
+  // we should include score and store them in json file when stoppeds
 }
 // ====================================
 // mineral pop codes ending here

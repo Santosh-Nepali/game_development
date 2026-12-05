@@ -31,13 +31,16 @@ Implemented the Login page based on the prototype, including form validation, pa
 Define the structure of the projects with different folders such as assets, css data, docs, html, js and a signup html page.
 
 ## Login, help, main-menu and level2 pages done to be reviewed (24.11.2026), Gökhan Korkmaz
+
 The FE of pages mentioned above done and pushed for review. The changes will be implemented in accordance with the sprint review.
 
 ## Login and Main Menu Renewed (26.11.2026), Gökhan Korkmaz
-Renewed the Login and Main Menu pages according to the game prototype. Implemented the Login page with dedicated CSS and JavaScript files, 
+
+Renewed the Login and Main Menu pages according to the game prototype. Implemented the Login page with dedicated CSS and JavaScript files,
 AJAX login handling and Flask integration. Updated the Main Menu layout and connected the required navigation.
 
 ## Login Verification Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
 Implemented Login verification with Flask and `users.json`. Tested successful and unsuccessful login attempts.
 
 ## Forgot Password Functionality Implemented and Tested (30.11.2026), Gökhan Korkmaz
@@ -47,3 +50,17 @@ Implemented Forgot Password functionality using Flask, AJAX, and users.json. Use
 ## Forgot Password Functionality and Page Styling Implemented and Tested (30.11.2026), Gökhan Korkmaz
 
 Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
+
+## FrontEnd SignUp designed from the prototype paper.(9.11.2026 Santosh Nepali)
+
+## FrontEnd high scoring top 10 list has been designed from the prototype paper.(17.11.2026 Santosh Nepali)
+
+## FrontEnd page for Gameover has been designed from the prototype paper (23.11.2026 santosh Nepali)
+
+## Signup page is linked with backend Flask. New players information is successfully passed to the backed. (26.11.2026)
+
+## Top 10 high scorers of the game page designed reading the players information from users.json file and also sorted in descending order. This is done to display only top 10 higest scoring players. (30.11.2026 santosh Nepali)
+
+## sigup page storing players informations such as first name lastname, hashed password, score and coins are permanently saved into users.json(1.12.2026), santosh Nepali
+
+## mineral or mines in the main game is pop-up continuously in every 2 seconds until 30 minerals.(4.12.2026), santosh Nepali

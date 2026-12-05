@@ -173,7 +173,6 @@ function getStartPosition() {
   startY = anchorRect.top - boardRect.top;
 }
 
-
 // Creates an explosion and destroys rocks and TNT within a 150px radius
 function explode(x, y) {
   const explosionRadius = 150;
@@ -222,7 +221,6 @@ function explode(x, y) {
   showMessage(`${destroyed} objects destroyed!`);
 }
 
-
 // Handles dynamite placement and normal hook targeting.
 board.addEventListener("click", function (event) {
   const boardRect = board.getBoundingClientRect();
@@ -232,7 +230,7 @@ board.addEventListener("click", function (event) {
     const x = event.clientX - boardRect.left;
     const y = event.clientY - boardRect.top;
 
-    // Make sure the click is inside the minefield.
+    // confirming the click is inside the minefield.
     const insideMinefield =
       x >= boardRect.width * 0.05 &&
       x <= boardRect.width * 0.95 &&
@@ -252,7 +250,7 @@ board.addEventListener("click", function (event) {
     return;
   }
 
-  // Keep the existing hook targeting functionality.
+  // Keeping the existing hook targeting functionality.
   if (stateHook !== "idle") return;
 
   const mine = event.target.closest(".mine");
@@ -268,7 +266,6 @@ board.addEventListener("click", function (event) {
   angle = Math.atan2(mineY - startY, mineX - startX);
 });
 
-  
 // Launch rope using Spacebar
 document.addEventListener("keydown", function (event) {
   if (event.code === "KeyC" && stateHook === "idle") {
@@ -282,7 +279,7 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-// Draw rope and move hook
+// Drawing rope and move hook
 function drawRope() {
   const dx = Math.cos(angle) * ropeLength;
   const dy = Math.sin(angle) * ropeLength;
@@ -297,7 +294,7 @@ function drawRope() {
   hook.style.top = `${dy}px`;
 }
 
-// Check whether hook touches a mine
+// Checking whether hook touches a mine
 function checkCollision() {
   const hookX = endX;
   const hookY = endY;
@@ -367,3 +364,74 @@ function animateRope() {
 }
 
 animateRope();
+
+// Implementing random minerals spawning in empty spaces.
+const mineralImages = [
+  { image: "/static/assets/images/small_gold.png", value: 25 },
+  { image: "/static/assets/images/big_gold.png", value: 50 },
+  { image: "/static/assets/images/small_diamond.png", value: 75 },
+  { image: "/static/assets/images/big_diamond.png", value: 100 },
+  { image: "/static/assets/images/stone.png", value: 0 },
+  { image: "/static/assets/images/tnt.png", value: 0 },
+];
+
+function spawnMineral() {
+  const boardRect = board.getBoundingClientRect(); // calculating board size
+
+  const size = 40; // size of image mineral to disolay
+  const minY = boardRect.height * 0.38; // calculating minimum y axis
+  const maxY = boardRect.height - size; // calculating maximum y axix
+
+  const maxAttempts = 50;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const x = Math.random() * (boardRect.width - size);
+    const y = minY + Math.random() * (maxY - minY);
+
+    // Check whether another mineral is too close
+    const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
+      const left = parseFloat(mine.style.left);
+      const top = parseFloat(mine.style.top);
+
+      return Math.abs(left - x) < size && Math.abs(top - y) < size;
+    });
+
+    if (overlapping) continue;
+
+    const selected =
+      mineralImages[Math.floor(Math.random() * mineralImages.length)];
+
+    const mineral = document.createElement("img");
+
+    mineral.src = selected.image;
+    mineral.className = "mine mineral";
+    mineral.dataset.value = selected.value;
+
+    Object.assign(mineral.style, {
+      position: "absolute",
+      width: `${size}px`,
+      height: `${size}px`,
+      left: `${x}px`,
+      top: `${y}px`,
+      objectFit: "contain",
+    });
+
+    board.appendChild(mineral);
+    return;
+  }
+}
+
+// Initial minerals
+for (let i = 0; i < 10; i++) {
+  spawnMineral();
+}
+
+// Automatically add minerals every 2 seconds
+setInterval(() => {
+  if (
+    !state.paused &&
+    document.querySelectorAll("#gameBoard .mine").length < 40 // populating the minerals max less than 40
+  ) {
+    spawnMineral();
+  }
+}, 2000);

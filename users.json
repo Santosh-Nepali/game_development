@@ -11,7 +11,7 @@
     {
         "id": 2,
         "firstName": "gokhan",
-        "lastName": "Turkish",
+        "lastName": "handsome",
         "email": "sn@sn.com",
         "password": "scrypt:32768:8:1$TA7a0XIthQMGIVi2$d0692d283124bd19e73360f1661018f99fca6cdbe0180273c60c19362baa646ef1a724fa4cf0d7b1511d128d15832183c920a78f6609f2d440777e578846f027",
         "score": 23,

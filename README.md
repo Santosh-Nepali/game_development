@@ -166,3 +166,7 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 
 **Completion Date:** 04 December 2026  
 **Responsible:** Santosh Nepali
+
+## Game Mechanics Development and Flask Session Setup (05-06.12.2026), Gökhan Korkmaz
+Mainly worked on the game's JavaScript mechanics, including hook movement, controls, aiming, mineral collection, collision detection and scoring. Also made some HTML and CSS adjustments. 
+Started preparing the Flask backend by adding login session support. 

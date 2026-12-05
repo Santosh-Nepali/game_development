@@ -195,15 +195,15 @@
         alt="Winch"
       />
       <div class="cable"></div>
-      <img
-        class="actor claw"
-        data-asset="hook"
-        src="{{url_for('static', filename='assets/images/hook1.png')}}"
-        alt="Hook"
-      />
+
       <div id="gameBoard">
+        <div id="hookAnchor"></div>
         <div id="rope"></div>
-        <div id="hook">🪝</div>
+        <img
+          id="hook"
+          src="{{url_for('static', filename='assets/images/hook1.png')}}"
+          alt="Hook"
+        />
       </div>
       <!--    <div
           class="mine"

@@ -82,7 +82,7 @@ Successfully completed the frontend design and development of the Top 10 High Sc
 **Completion Date:** 17 November 2026  
 **Responsible:** Santosh Nepali
 
-## Frontend Game Over Page Design and Implementation\*\*
+## Frontend Game Over Page Design and Implementation
 
 Completed the frontend design and initial implementation of the Game Over page based on the approved paper prototype.
 
@@ -97,7 +97,7 @@ Completed the frontend design and initial implementation of the Game Over page b
 **Completion Date:** 23 November 2026  
 **Responsible:** Santosh Nepali
 
-## Project Update: Sign-Up Page – Backend Integration\*\*
+## Project Update: Sign-Up Page – Backend Integration
 
 Successfully integrated the frontend Sign-Up page with the Flask backend. The registration process is now connected, and new player information is being successfully submitted and received by the backend.
 
@@ -111,7 +111,7 @@ Successfully integrated the frontend Sign-Up page with the Flask backend. The re
 **Completion Date:** 26 November 2026  
 **Responsible:** Santosh Nepali
 
-## Project Update: Top 10 High-Scoring Players Leaderboard – Backend Integration\*\*
+## Project Update: Top 10 High-Scoring Players Leaderboard – Backend Integration
 
 Successfully implemented the Top 10 High-Scoring Players leaderboard by retrieving player information from the `users.json` file. Player records are sorted in descending order based on their scores, ensuring that only the ten highest-scoring players are displayed on the leaderboard.
 

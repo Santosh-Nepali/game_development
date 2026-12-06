@@ -376,8 +376,8 @@ dialog button {
 
 #hookAnchor {
   position: absolute;
-  top: 250px;
-  left: 50%;
+  top: 31%;
+  left: 52.5%;
   width: 0;
   height: 0;
   z-index: 10;
@@ -397,8 +397,11 @@ dialog button {
   position: absolute;
   left: 0;
   top: -15px;
-  font-size: 30px;
+  width: 4.4%;
+  height: 7.1%;
+  object-fit: contain;
   transform: translate(-50%, -50%);
+  transform-origin: 50% 0%;
 }
 
 .mine {

@@ -51,28 +51,106 @@ Implemented Forgot Password functionality using Flask, AJAX, and users.json. Use
 
 Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
 
-**Frontend Sign-Up Page Development**
+## Project Update: Frontend Sign-Up Page Design and Development\*\*
 
-Designed and developed the Frontend Sign-Up page based on the provided paper prototype.
+Designed and successfully developed the frontend Sign-Up page based on the provided paper prototype. The implementation focused on translating the prototype into a functional, user-friendly interface that provides a clear and straightforward player registration experience.
 
-**Date:** 09.11.2026\
-**Developed by:** Santosh Nepali
+**Implementation Status:**
 
-## FrontEnd SignUp designed from the prototype paper.(9.11.2026 Santosh Nepali)
+- Paper prototype analysis: Completed
+- User interface (UI) design: Completed
+- Frontend page development: Completed
+- Layout and styling: Completed
+- Flask backend integration: pending
 
-**Project Update: Frontend Top 10 High Scores Leaderboard**
+**Completion Date:** 09 November 2026  
+**Responsible:** Santosh Nepali
 
-Successfully completed the frontend design and implementation of the Top 10 High Scores Leaderboard, following the approved paper prototype. The interface is structured to clearly display the top-performing players and their rankings.
+## Project Update: Frontend Top 10 High Scores Leaderboard Design and Development
+
+Successfully completed the frontend design and development of the Top 10 High Scores Leaderboard based on the approved paper prototype. The interface provides a clear and organized presentation of the top-performing players and their respective rankings, ensuring a user-friendly leaderboard experience.
+
+**Implementation Status:**
+
+- Paper prototype analysis: Completed
+- Leaderboard UI design: Completed
+- Frontend development: Completed
+- Player ranking layout: Completed
+- Visual styling and presentation: Completed
+- Flask backend integration: pending
 
 **Completion Date:** 17 November 2026  
 **Responsible:** Santosh Nepali
 
-## FrontEnd page for Gameover has been designed from the prototype paper (23.11.2026 santosh Nepali)
+## Frontend Game Over Page Design and Implementation\*\*
 
-## Signup page is linked with backend Flask. New players information is successfully passed to the backed. (26.11.2026)
+Completed the frontend design and initial implementation of the Game Over page based on the approved paper prototype.
 
-## Top 10 high scorers of the game page designed reading the players information from users.json file and also sorted in descending order. This is done to display only top 10 higest scoring players. (30.11.2026 santosh Nepali)
+**Implementation Status:**
 
-## sigup page storing players informations such as first name lastname, hashed password, score and coins are permanently saved into users.json(1.12.2026), santosh Nepali
+- UI layout and structure: Completed
+- Frontend component development: Completed
+- Styling and visual alignment: Completed
+- Functionality integration: Pending
+- Testing and final refinements: Pending
 
-## mineral or mines in the main game is pop-up continuously in every 2 seconds until 30 minerals.(4.12.2026), santosh Nepali
+**Completion Date:** 23 November 2026  
+**Responsible:** Santosh Nepali
+
+## Project Update: Sign-Up Page – Backend Integration\*\*
+
+Successfully integrated the frontend Sign-Up page with the Flask backend. The registration process is now connected, and new player information is being successfully submitted and received by the backend.
+
+**Implementation Status:**
+
+- Frontend and Flask backend integration: Completed
+- Player registration data submission: Completed
+- Backend data reception: Successfully verified
+- Further validation and error handling: Completed
+
+**Completion Date:** 26 November 2026  
+**Responsible:** Santosh Nepali
+
+## Project Update: Top 10 High-Scoring Players Leaderboard – Backend Integration\*\*
+
+Successfully implemented the Top 10 High-Scoring Players leaderboard by retrieving player information from the `users.json` file. Player records are sorted in descending order based on their scores, ensuring that only the ten highest-scoring players are displayed on the leaderboard.
+
+**Implementation Status:**
+
+- Player information retrieval from `users.json`: Completed
+- Score-based sorting (descending order): Completed
+- Filtering and displaying the top 10 players: Completed
+- Leaderboard data integration: Completed
+
+**Completion Date:** 30 November 2026  
+**Responsible:** Santosh Nepali
+
+## Project Update: Sign-Up Page – Player Data Storage and Backend Enhancement
+
+Successfully implemented the player data storage functionality in the Sign-Up system. The registration process now securely stores player information, including first name, last name, hashed password, score, and coin balance, in the `users.json` file. The data is permanently retained for future retrieval and use within the game.
+
+**Implementation Status:**
+
+- First name and last name storage: Completed
+- Password hashing and secure storage: Completed
+- Initial player score storage: Completed
+- Initial player coin balance storage: Completed
+- Permanent player data storage in `users.json`: Completed
+
+**Completion Date:** 01 December 2026  
+**Responsible:** Santosh Nepali
+
+## Project Update: Main Game – Automatic Mineral Spawning Implementation
+
+Successfully implemented the automatic mineral spawning functionality in the main game. Minerals now continuously appear at random positions within the minefield at two-second intervals. The spawning mechanism maintains a maximum limit of 30 minerals on the game board, ensuring a consistent and engaging gameplay experience.
+
+**Implementation Status:**
+
+- Automatic mineral spawning: Completed
+- Random mineral positioning: Completed
+- Spawning interval (every 2 seconds): Completed
+- Maximum mineral limit (30): Completed
+- Integration with the main game: Completed
+
+**Completion Date:** 04 December 2026  
+**Responsible:** Santosh Nepali

@@ -48,13 +48,17 @@
                 <dt>Target score</dt>
                 <dd id="target">700</dd>
               </div>
+              <div class="stat">
+                <dt>Coins</dt>
+                <dd id="coins">0</dd>
+              </div>
             </dl>
           </div>
         </div>
       </div>
 
       <p class="note" id="note" role="status"></p>
-      <a class="play-again" href="{{url_for('gameMain')}}"">
+      <a class="play-again" href="{{url_for('gameMain')}}">
         <img
           src="{{url_for('static', filename='assets/images/buttons/play_again_simple.webp')}}"
           alt="Play again"

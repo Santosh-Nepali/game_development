@@ -124,6 +124,7 @@ setInterval(() => {
   state.time -= 1;
   render();
   if (state.time === 0) showMessage("Time is up!");
+  endGame(); // function endGame is initiated when time is up(santosh Part)
 }, 1000);
 
 render();
@@ -463,3 +464,37 @@ function stopMineralSpawning() {
 //===============================
 // Game over logics
 //===============================
+const CURRENT_LEVEL = 1;
+const TARGET_SCORE = 700;
+let gameEnded = false;
+
+function endGame() {
+  if (gameEnded) return;
+  gameEnded = true;
+
+  window.miniminer.stopTimer();
+  stopMineralSpawning();
+  state.paused = true; // freezes hook rotation and spawning
+
+  if (score < TARGET_SCORE) {
+    showMessage("Target not reached. Game over!");
+
+    const params = new URLSearchParams({
+      level: CURRENT_LEVEL,
+      score: score,
+      target: TARGET_SCORE,
+      coins: state.coins,
+    });
+
+    // short delay so the player sees the toast
+    setTimeout(() => {
+      window.location.href = `/overgame?${params.toString()}`;
+    }, 1500);
+  } else {
+    showMessage("Level complete!");
+    // later: go to the next level / shop page
+  }
+}
+
+// Start the countdown (it never starts otherwise, since timerStarted is false)
+window.miniminer.startTimer();

@@ -51,9 +51,21 @@ Implemented Forgot Password functionality using Flask, AJAX, and users.json. Use
 
 Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
 
+**Frontend Sign-Up Page Development**
+
+Designed and developed the Frontend Sign-Up page based on the provided paper prototype.
+
+**Date:** 09.11.2026\
+**Developed by:** Santosh Nepali
+
 ## FrontEnd SignUp designed from the prototype paper.(9.11.2026 Santosh Nepali)
 
-## FrontEnd high scoring top 10 list has been designed from the prototype paper.(17.11.2026 Santosh Nepali)
+**Project Update: Frontend Top 10 High Scores Leaderboard**
+
+Successfully completed the frontend design and implementation of the Top 10 High Scores Leaderboard, following the approved paper prototype. The interface is structured to clearly display the top-performing players and their rankings.
+
+**Completion Date:** 17 November 2026  
+**Responsible:** Santosh Nepali
 
 ## FrontEnd page for Gameover has been designed from the prototype paper (23.11.2026 santosh Nepali)
 

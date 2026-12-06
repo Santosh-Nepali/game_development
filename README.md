@@ -51,7 +51,7 @@ Implemented Forgot Password functionality using Flask, AJAX, and users.json. Use
 
 Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
 
-## Project Update: Frontend Sign-Up Page Design and Development\*\*
+## Project Update: Frontend Sign-Up Page Design and Development
 
 Designed and successfully developed the frontend Sign-Up page based on the provided paper prototype. The implementation focused on translating the prototype into a functional, user-friendly interface that provides a clear and straightforward player registration experience.
 

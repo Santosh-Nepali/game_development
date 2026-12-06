@@ -1,7 +1,7 @@
 ("use strict");
 // Game state and display values.
 const initialState = {
-  coins: 850,
+  coins: 0,
   winch: 1,
   hook: 1,
   time: 90,
@@ -144,12 +144,42 @@ let speed = 8;
 let angle = 0;
 let stateHook = "idle";
 
-const rotationSpeed = 0.06;
+const rotationSpeed = 0.03;
 let rotatingLeft = false;
 let rotatingRight = false;
 
 let targetMine = null;
 let score = 0;
+scoreDisplay.textContent = score;
+
+// Saves the player's current score and coin balance to their account in the database
+async function savePlayerProgress() {
+  try {
+    // Send the score and coins to the Flask backend
+    const response = await fetch("/api/save-score", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      // Convert the player's progress into JSON
+      body: JSON.stringify({
+        score: score,
+        coins: state.coins
+      })
+    });
+
+    // Read the response from the backend
+    const data = await response.json();
+
+    // Check whether the save request was successful
+    if (!response.ok) {
+      console.error("Save failed:", data.message);
+    }
+  } catch (error) {
+    // Handle network errors or other problems with the request
+    console.error("Error saving progress:", error);
+  }
+}
 
 let startX = 0;
 let startY = 0;
@@ -324,8 +354,11 @@ function animateRope() {
 
       if (targetMine) {
         score += Number(targetMine.dataset.value);
-
         scoreDisplay.textContent = score;
+
+        state.coins += Number(targetMine.dataset.value);
+        render();
+        savePlayerProgress();
 
         targetMine.remove();
 

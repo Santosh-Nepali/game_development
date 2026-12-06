@@ -124,7 +124,7 @@ setInterval(() => {
   state.time -= 1;
   render();
   if (state.time === 0) showMessage("Time is up!");
-  endGame(); // function endGame is initiated when time is up(santosh Part)
+  //endGame(); // function endGame is initiated when time is up(santosh Part)
 }, 1000);
 
 render();

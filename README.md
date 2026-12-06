@@ -39,7 +39,7 @@ Established the initial project structure for the Sign-Up page by organizing the
 - Created `html` folder for HTML pages: Completed
 - Created `js` folder for JavaScript files: Completed
 
-**Completion Date:** 15 November 2026  
+**Completion Date:** 9 November 2026  
 **Responsible:** Santosh Nepali
 
 ## Login, help, main-menu and level2 pages done to be reviewed (24.11.2026), Gökhan Korkmaz
@@ -75,7 +75,7 @@ Designed and successfully developed the frontend Sign-Up page based on the provi
 - Layout and styling: Completed
 - Flask backend integration: pending
 
-**Completion Date:** 09 November 2026  
+**Completion Date:** 15 November 2026  
 **Responsible:** Santosh Nepali
 
 ## Project Update: Frontend Top 10 High Scores Leaderboard Design and Development

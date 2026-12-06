@@ -26,9 +26,22 @@ Your project should use the following technologies:
 
 Implemented the Login page based on the prototype, including form validation, password recovery link and frontend login handling.
 
-## signup page (15.11.2026), Santosh Nepali
+## Project Update: Sign-Up Page – Project Structure and File Organization
 
-Define the structure of the projects with different folders such as assets, css data, docs, html, js and a signup html page.
+Established the initial project structure for the Sign-Up page by organizing the application files into separate directories. The project was structured to improve code organization, maintainability, and ease of future development.
+
+**Implementation Status:**
+
+- Created `assets` folder for images and other visual resources: Completed
+- Created `css` folder for stylesheet files: Completed
+- Created `data` folder for application data: Completed
+- Created `docs` folder for project documentation: Completed
+- Created `html` folder for HTML pages: Completed
+- Created `js` folder for JavaScript files: Completed
+- Created the Sign-Up HTML page: Completed
+
+**Completion Date:** 15 November 2026  
+**Responsible:** Santosh Nepali
 
 ## Login, help, main-menu and level2 pages done to be reviewed (24.11.2026), Gökhan Korkmaz
 

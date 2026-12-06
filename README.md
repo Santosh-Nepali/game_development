@@ -38,7 +38,6 @@ Established the initial project structure for the Sign-Up page by organizing the
 - Created `docs` folder for project documentation: Completed
 - Created `html` folder for HTML pages: Completed
 - Created `js` folder for JavaScript files: Completed
-- Created the Sign-Up HTML page: Completed
 
 **Completion Date:** 15 November 2026  
 **Responsible:** Santosh Nepali

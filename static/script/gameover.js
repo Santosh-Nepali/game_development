@@ -1,5 +1,11 @@
 "use strict";
+const params = new URLSearchParams(window.location.search);
+document.getElementById("level").textContent = params.get("level") || 1;
+document.getElementById("score").textContent = params.get("score") || 0;
+document.getElementById("target").textContent = params.get("target") || 700;
+document.getElementById("coins").textContent = params.get("coins") || 1;
 
+/* 
 /*
   The game over page shows three numbers: level reached, final score, target score.
   Where they come from (first one found wins):
@@ -7,7 +13,7 @@
     2. sessionStorage key "miner-result", saved by the game when it ends:
          sessionStorage.setItem("miner-result", JSON.stringify({ level: 3, score: 120, target: 200 }));
     3. default values (level 1, score 0, target 0)
-*/
+
 
 function toWholeNumber(value, fallback) {
     const number = Number.parseInt(value, 10);
@@ -79,5 +85,6 @@ function showResult(result) {
     }
     requestAnimationFrame(step);
 }
-*/
+
 showResult(readResult());
+ */

@@ -13,6 +13,12 @@ const element = (id) => document.getElementById(id);
 let timerStarted = false;
 let toastTimeout;
 
+//game-ending settings (santosh)
+const currentLevel = 1;
+const targetScore = 700;
+let gameEnded = false;
+let animationFrameId = null;
+
 function render() {
   element("coins").textContent = state.coins;
   element("winch-price").textContent = 600 * state.winch;
@@ -120,11 +126,16 @@ window.miniminer = {
 };
 
 setInterval(() => {
-  if (!timerStarted || state.paused || state.time <= 0) return;
+  if (gameEnded || !timerStarted || state.paused || state.time <= 0) {
+    return;
+  }
+
   state.time -= 1;
   render();
-  if (state.time === 0) showMessage("Time is up!");
-  //endGame(); // function endGame is initiated when time is up(santosh Part)
+  if (state.time === 0) {
+    showMessage("Time is up!");
+    endGame("time"); // function endGame is initiated when time is up(santosh Part)
+  }
 }, 1000);
 
 render();
@@ -281,6 +292,8 @@ function getBoundaryDistance() {
 
 // Main animation
 function animateRope() {
+  if (gameEnded) return; //Santosh part
+
   if (stateHook === "idle" && !state.paused) {
     if (rotatingLeft) {
       angle = Math.min(angle + rotationSpeed, Math.PI);
@@ -330,16 +343,25 @@ function animateRope() {
         targetMine.remove();
 
         targetMine = null;
+
+        //Checking whether target score is reached (by santosh)
+        if (score >= targetScore) {
+          endGame("target");
+          return;
+        }
       }
 
       stateHook = "idle";
     }
   }
 
-  requestAnimationFrame(animateRope);
+  if (!gameEnded) {
+    animationFrameId = requestAnimationFrame(animateRope);
+  }
 }
 
-animateRope();
+animateRope(); // calling aninmateRope function
+
 // ====================================
 // mineral pop codes starting here (santosh)
 //=====================================
@@ -462,22 +484,39 @@ function stopMineralSpawning() {
 //=====================================
 
 //===============================
-// Game over logics
+// Game over logics (santosh Nepali)
 //===============================
-const CURRENT_LEVEL = 1;
-const TARGET_SCORE = 700;
-let gameEnded = false;
 
-function endGame() {
+function endGame(reason) {
+  //preventing the functions from running more than once
   if (gameEnded) return;
   gameEnded = true;
-
+  //stops the timer
   window.miniminer.stopTimer();
-  stopMineralSpawning();
-  state.paused = true; // freezes hook rotation and spawning
 
-  if (score < TARGET_SCORE) {
-    showMessage("Target not reached. Game over!");
+  // Stopping mineral spawing
+  stopMineralSpawning();
+
+  // Stop hook movement and rotation
+  stateHook = "idle";
+  rotatingLeft = false;
+  rotatingRight = false;
+  targetMine = null;
+
+  // Stop the animation loop
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+  }
+
+  // Pause the game
+  state.paused = true;
+
+  if (reason === "target") {
+    showMessage("Congratulations! Level complete!");
+
+    // You can redirect to the next level here later
+  } else {
+    showMessage("Time is up! Game over!");
 
     const params = new URLSearchParams({
       level: CURRENT_LEVEL,
@@ -485,16 +524,8 @@ function endGame() {
       target: TARGET_SCORE,
       coins: state.coins,
     });
-
-    // short delay so the player sees the toast
     setTimeout(() => {
       window.location.href = `/overgame?${params.toString()}`;
     }, 1500);
-  } else {
-    showMessage("Level complete!");
-    // later: go to the next level / shop page
   }
 }
-
-// Start the countdown (it never starts otherwise, since timerStarted is false)
-window.miniminer.startTimer();

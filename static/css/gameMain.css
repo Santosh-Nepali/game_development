@@ -61,7 +61,7 @@ img {
   left: 40.8%;
   top: 0;
   width: 19%;
-  height: 7.8%;
+  height: 10%;
   object-fit: contain;
 }
 
@@ -96,7 +96,7 @@ img {
 
 .offer h2 {
   position: absolute;
-  inset: 4% 0 auto;
+  inset: 8% 0 auto;
   height: 24%;
   margin: 0;
   text-align: center;
@@ -174,7 +174,7 @@ img {
 
 .inventory .use {
   position: absolute;
-  left: 70%;
+  left: 65%;
   top: 28%;
   width: 24%;
   height: 47%;

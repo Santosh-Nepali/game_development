@@ -172,7 +172,7 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 Mainly worked on the game's JavaScript mechanics, including hook movement, controls, aiming, mineral collection, collision detection and scoring. Also made some HTML and CSS adjustments.
 Started preparing the Flask backend by adding login session support.
 
-## ## Score Persistence and Hook Improvements (06-07.12.2026), Gökhan Korkmaz
+## Score Persistence and Hook Improvements (06-07.12.2026), Gökhan Korkmaz
 
 Implemented and tested score and coin persistence by connecting JavaScript to the Flask backend and saving player progress in `users.json`. Improved hook aiming by reducing rotation speed and tested mineral collection and scoring.
 
@@ -191,3 +191,7 @@ Both game-ending conditions are successfully integrated into the game dynamics, 
 
 **Completion Date:** 7 December 2026  
 **Responsible:** Santosh Nepali
+
+## Mineral Improvements (07.12.2026), Gökhan Korkmaz
+
+Added different sizes for small and large gold and diamond minerals. Updated the spawning system to use the correct sizes and improved the logic to prevent minerals from overlapping. Started working on mineral positioning when the browser window is resized, but further testing and improvements are still needed.

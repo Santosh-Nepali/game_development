@@ -377,7 +377,7 @@ dialog button {
 #hookAnchor {
   position: absolute;
   top: 31%;
-  left: 52.5%;
+  left: 50.0%;
   width: 0;
   height: 0;
   z-index: 10;

@@ -162,7 +162,7 @@ let targetReached = false;
 let angle = Math.PI / 2; // connecting the hook angle same as the rope angle by Alireza
 let stateHook = "idle";
 
-const rotationSpeed = 0.45; // Adjust this value to control the rotation speed of the hook by Alireza
+const rotationSpeed = 0.95; // Adjust this value to control the rotation speed of the hook by Alireza
 let rotatingLeft = false;
 let rotatingRight = false;
 

@@ -186,7 +186,7 @@ img {
   left: 61.3%;
   top: 8.3%;
   width: 38%;
-  height: 20.2%;
+  height: 18.5%;
   padding: 1cqw 0.9cqw 0.7cqw;
   display: flex;
   gap: 0.5cqw;
@@ -219,11 +219,11 @@ img {
 .value {
   position: absolute;
   left: 14%;
-  top: 63%;
+  top: 70%;
   width: 72%;
   text-align: center;
   color: #fff4db;
-  font-size: 1.85cqw;
+  font-size: 1.6cqw;
   font-weight: 900;
   line-height: 2.5cqw;
   text-shadow: 0.12cqw 0.12cqw #51220d;
@@ -284,7 +284,7 @@ img {
 
 .cable {
   position: absolute;
-  left: 52.45%;
+  left: 50.0%;
   top: 28%;
   width: 0.35%;
   height: 4.7%;
@@ -377,7 +377,7 @@ dialog button {
 #hookAnchor {
   position: absolute;
   top: 31%;
-  left: 48.0%;
+  left: 50.0%;
   width: 0;
   height: 0;
   z-index: 10;

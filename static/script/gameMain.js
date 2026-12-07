@@ -94,7 +94,7 @@ element("restart").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.code !== "Space" || event.target !== document.body) return;
+  if (event.code !== "Escape" || event.target !== document.body) return; // change the button to escape key for be more user friendly by Alireza
   event.preventDefault();
 
   if (element("pause-menu").open) {

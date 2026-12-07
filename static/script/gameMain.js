@@ -1,7 +1,7 @@
 ("use strict");
 // Game state and display values.
 const initialState = {
-  coins: 850,
+  coins: 0,
   winch: 1,
   hook: 1,
   time: 90,
@@ -86,9 +86,11 @@ document.querySelectorAll("dialog").forEach((dialog) => {
 });
 
 element("restart").addEventListener("click", () => {
-  Object.assign(state, initialState);
+  /* Object.assign(state, initialState);
   timerStarted = false;
-  closeMenu("pause-menu");
+  closeMenu("pause-menu"); */
+
+  window.Location.reload();
 });
 
 document.addEventListener("keydown", (event) => {
@@ -155,12 +157,42 @@ let speed = 8;
 let angle = 0;
 let stateHook = "idle";
 
-const rotationSpeed = 0.06;
+const rotationSpeed = 0.03;
 let rotatingLeft = false;
 let rotatingRight = false;
 
 let targetMine = null;
 let score = 0;
+scoreDisplay.textContent = score;
+
+// Saves the player's current score and coin balance to their account in the database
+async function savePlayerProgress() {
+  try {
+    // Send the score and coins to the Flask backend
+    const response = await fetch("/api/save-score", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      // Convert the player's progress into JSON
+      body: JSON.stringify({
+        score: score,
+        coins: state.coins,
+      }),
+    });
+
+    // Read the response from the backend
+    const data = await response.json();
+
+    // Check whether the save request was successful
+    if (!response.ok) {
+      console.error("Save failed:", data.message);
+    }
+  } catch (error) {
+    // Handle network errors or other problems with the request
+    console.error("Error saving progress:", error);
+  }
+}
 
 let startX = 0;
 let startY = 0;
@@ -182,7 +214,7 @@ board.addEventListener("click", function (event) {
   const boardRect = board.getBoundingClientRect();
 
   // Keeping the existing hook targeting functionality.
-  if (stateHook !== "idle") return;
+  if (gameEnded || state.paused || stateHook !== "idle") return;
 
   const mine = event.target.closest(".mine");
   if (!mine) return;
@@ -201,7 +233,7 @@ board.addEventListener("click", function (event) {
 
 // Handle keyboard controls for hook rotation and launching
 document.addEventListener("keydown", function (event) {
-  if (stateHook !== "idle") return;
+  if (gameEnded || state.paused || stateHook !== "idle") return;
 
   if (event.code === "ArrowLeft") {
     event.preventDefault();
@@ -337,8 +369,11 @@ function animateRope() {
 
       if (targetMine) {
         score += Number(targetMine.dataset.value);
-
         scoreDisplay.textContent = score;
+
+        state.coins += Number(targetMine.dataset.value);
+        render();
+        savePlayerProgress();
 
         targetMine.remove();
 
@@ -514,14 +549,14 @@ function endGame(reason) {
   if (reason === "target") {
     showMessage("Congratulations! Level complete!");
 
-    // You can redirect to the next level here later
+    // we can redirect to the next level here later
   } else {
     showMessage("Time is up! Game over!");
 
     const params = new URLSearchParams({
-      level: CURRENT_LEVEL,
+      level: currentLevel,
       score: score,
-      target: TARGET_SCORE,
+      target: targetScore,
       coins: state.coins,
     });
     setTimeout(() => {
@@ -529,3 +564,5 @@ function endGame(reason) {
     }, 1500);
   }
 }
+// Start the timer when the game page loads
+window.miniminer.startTimer();

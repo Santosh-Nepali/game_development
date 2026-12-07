@@ -170,3 +170,8 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 ## Game Mechanics Development and Flask Session Setup (05-06.12.2026), Gökhan Korkmaz
 Mainly worked on the game's JavaScript mechanics, including hook movement, controls, aiming, mineral collection, collision detection and scoring. Also made some HTML and CSS adjustments. 
 Started preparing the Flask backend by adding login session support. 
+
+
+## ## Score Persistence and Hook Improvements (06-07.12.2026), Gökhan Korkmaz
+
+Implemented and tested score and coin persistence by connecting JavaScript to the Flask backend and saving player progress in `users.json`. Improved hook aiming by reducing rotation speed and tested mineral collection and scoring.

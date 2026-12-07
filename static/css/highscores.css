@@ -21,7 +21,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #2a1206 url("../assets/images/background_gameover.webp") center /
+  background: #2a1206 url("../assets/images/backgrounds/background_highscore.webp") center /
     cover no-repeat;
 }
 

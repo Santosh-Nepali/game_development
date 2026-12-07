@@ -461,9 +461,9 @@ const mineralImages = [
   { image: "/static/assets/images/big_gold.png", value: 50, size: 100, weight: 5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
   { image: "/static/assets/images/small_diamond.png", value: 75, size: 50, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
   { image: "/static/assets/images/big_diamond.png", value: 100, size: 100, weight: 3, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/stone.png", value: 0, size: 50, weight: 5, },
+  { image: "/static/assets/images/stone.png", value: 0, size: 65, weight: 5, },
   {image: "/static/assets/images/big_stone.png", value: 0, size: 100, weight: 4,},
-  { image: "/static/assets/images/tnt.png", value: 0, size: 40, weight: 1, },
+  { image: "/static/assets/images/tnt.png", value: 0, size: 90, weight: 1, },
 ];
 function spawnMineral() {
   //const boardRect = board.getBoundingClientRect(); // calculating board size
@@ -490,20 +490,35 @@ function spawnMineral() {
     const y = minY + Math.random() * (maxY - minY);
 
     // Check whether another mineral is too close
+    //const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
+     // const left = parseFloat(mine.style.left);
+     // const top = parseFloat(mine.style.top);
+    //  const existingWidth = mine.offsetWidth;
+      //const existingHeight = mine.offsetHeight;
+
+     // return (
+    //    x + size > left &&
+    //    y < top + existingHeight &&
+     //   y + size > top
+     // );
+    //});
+
+    // Alireza: keep a minimum gap between spawned items.
+    const minimumGap = 25; // Pixels between item edges.
+
     const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
       const left = parseFloat(mine.style.left);
       const top = parseFloat(mine.style.top);
       const existingWidth = mine.offsetWidth;
       const existingHeight = mine.offsetHeight;
-
       return (
-        x < left + existingWidth &&
-        x + size > left &&
-        y < top + existingHeight &&
-        y + size > top
+        x < left + existingWidth + minimumGap &&
+        x + size + minimumGap > left &&
+        y < top + existingHeight + minimumGap &&
+        y + size + minimumGap > top
       );
     });
-
+    
     if (overlapping) continue;
 
     // CREATING MINERAL IMAGE

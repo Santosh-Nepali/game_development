@@ -154,7 +154,7 @@ let ropeLength = 0;
 let maxLength = 900;
 // Alireza: hook movement uses pixels per second.
 const launchSpeed = 180;
-const returnSpeed = 160;
+const returnSpeed = 320;
 
 let lastFrameTime = performance.now();
 let targetReached = false;

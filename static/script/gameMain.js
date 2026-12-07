@@ -90,7 +90,7 @@ element("restart").addEventListener("click", () => {
   timerStarted = false;
   closeMenu("pause-menu"); */
 
-  window.Location.reload();
+  window.location.reload(); // find a better way to restart the game without reloading the page by Alireza
 });
 
 document.addEventListener("keydown", (event) => {

@@ -162,7 +162,7 @@ let targetReached = false;
 let angle = Math.PI / 2; // connecting the hook angle same as the rope angle by Alireza
 let stateHook = "idle";
 
-const rotationSpeed = 0.72; // Adjust this value to control the rotation speed of the hook by Alireza
+const rotationSpeed = 0.45; // Adjust this value to control the rotation speed of the hook by Alireza
 let rotatingLeft = false;
 let rotatingRight = false;
 
@@ -504,7 +504,7 @@ function spawnMineral() {
     //});
 
     // Alireza: keep a minimum gap between spawned items.
-    const minimumGap = 25; // Pixels between item edges.
+    const minimumGap = 30; // Pixels between item edges.
 
     const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
       const left = parseFloat(mine.style.left);
@@ -518,7 +518,7 @@ function spawnMineral() {
         y + size + minimumGap > top
       );
     });
-    
+
     if (overlapping) continue;
 
     // CREATING MINERAL IMAGE

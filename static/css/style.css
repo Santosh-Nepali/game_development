@@ -16,7 +16,7 @@ body::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: #2a1206 url("../assets/images/backgrounds/background_welcome.webp") center / cover no-repeat;
+    background: #2a1206 url("../assets/images/backgrounds/welcome_background.webp") center / cover no-repeat;
 }
 
 body {

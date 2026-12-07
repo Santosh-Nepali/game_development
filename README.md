@@ -168,10 +168,26 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 **Responsible:** Santosh Nepali
 
 ## Game Mechanics Development and Flask Session Setup (05-06.12.2026), Gökhan Korkmaz
-Mainly worked on the game's JavaScript mechanics, including hook movement, controls, aiming, mineral collection, collision detection and scoring. Also made some HTML and CSS adjustments. 
-Started preparing the Flask backend by adding login session support. 
 
+Mainly worked on the game's JavaScript mechanics, including hook movement, controls, aiming, mineral collection, collision detection and scoring. Also made some HTML and CSS adjustments.
+Started preparing the Flask backend by adding login session support.
 
 ## ## Score Persistence and Hook Improvements (06-07.12.2026), Gökhan Korkmaz
 
 Implemented and tested score and coin persistence by connecting JavaScript to the Flask backend and saving player progress in `users.json`. Improved hook aiming by reducing rotation speed and tested mineral collection and scoring.
+
+## Project Update: Main Game – Timer and target complete
+
+Implemented a countdown timer that continuously tracks the remaining gameplay time. When the timer reaches 00:00, the game automatically transitions to the Game Over page, displaying the player's final game results.
+
+Implemented a target-based progression mechanism that monitors the player's score during gameplay. When the player successfully reaches or exceeds the required target score within the allocated time, the game automatically transitions to deactivate mineral pop-up.
+
+Both game-ending conditions are successfully integrated into the game dynamics, providing players with two clear gameplay outcomes:
+
+**Implementation Status:**
+
+- Time Expiration: The game ends automatically when the allocated time runs out: Completed
+- Target Achievement: The game ends automatically and also deactivate the operation when the player reaches the required target score within the available time.: Completed
+
+**Completion Date:** 7 December 2026  
+**Responsible:** Santosh Nepali

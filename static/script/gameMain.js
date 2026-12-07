@@ -153,8 +153,8 @@ const scoreDisplay = document.querySelector("#score");
 let ropeLength = 0;
 let maxLength = 900;
 // Alireza: hook movement uses pixels per second.
-const launchSpeed = 180;
-const returnSpeed = 320;
+const launchSpeed = 200;
+const returnSpeed = 400;
 
 let lastFrameTime = performance.now();
 let targetReached = false;

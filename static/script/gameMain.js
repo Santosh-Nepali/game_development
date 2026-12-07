@@ -153,7 +153,7 @@ const scoreDisplay = document.querySelector("#score");
 let ropeLength = 0;
 let maxLength = 900;
 // Alireza: hook movement uses pixels per second.
-const launchSpeed = 300;
+const launchSpeed = 350;
 const returnSpeed = 400;
 
 let lastFrameTime = performance.now();
@@ -457,11 +457,12 @@ animateRope(); // calling aninmateRope function
 // Implementing random minerals spawning in empty spaces.
 
 const mineralImages = [
-  { image: "/static/assets/images/small_gold.png", value: 25, size: 40, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/small_gold.png", value: 25, size: 50, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
   { image: "/static/assets/images/big_gold.png", value: 50, size: 100, weight: 5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/small_diamond.png", value: 75, size: 40, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/small_diamond.png", value: 75, size: 50, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
   { image: "/static/assets/images/big_diamond.png", value: 100, size: 100, weight: 3, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/stone.png", value: 0, size: 40, weight: 5, },
+  { image: "/static/assets/images/stone.png", value: 0, size: 50, weight: 5, },
+  {image: "/static/assets/images/big_stone.png", value: 0, size: 100, weight: 4,},
   { image: "/static/assets/images/tnt.png", value: 0, size: 40, weight: 1, },
 ];
 function spawnMineral() {

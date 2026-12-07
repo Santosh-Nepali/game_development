@@ -154,10 +154,10 @@ let ropeLength = 0;
 let maxLength = 900;
 let speed = 8;
 
-let angle = 0;
+let angle = Math.PI / 2; // connecting the hook angle same as the rope angle by Alireza
 let stateHook = "idle";
 
-const rotationSpeed = 0.03;
+const rotationSpeed = 0.012; // Adjust this value to control the rotation speed of the hook by Alireza
 let rotatingLeft = false;
 let rotatingRight = false;
 
@@ -201,12 +201,23 @@ let endX = 0;
 let endY = 0;
 
 // Calculate hook starting position
+//function getStartPosition() {
+//  const boardRect = board.getBoundingClientRect();
+ // const anchorRect = anchor.getBoundingClientRect();
+
+ // startX = anchorRect.left + anchorRect.width / 2 - boardRect.left;
+ // startY = anchorRect.top - boardRect.top;
+//}
+
+// Alireza: connect the hook to the winch cable.
 function getStartPosition() {
   const boardRect = board.getBoundingClientRect();
-  const anchorRect = anchor.getBoundingClientRect();
+  const cableRect = document
+    .querySelector(".cable")
+    .getBoundingClientRect();
 
-  startX = anchorRect.left + anchorRect.width / 2 - boardRect.left;
-  startY = anchorRect.top - boardRect.top;
+  startX = cableRect.left + cableRect.width / 2 - boardRect.left;
+  startY = cableRect.bottom - boardRect.top;
 }
 
 // Handles normal hook targeting.

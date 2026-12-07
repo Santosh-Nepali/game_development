@@ -256,12 +256,26 @@ document.addEventListener("keydown", function (event) {
   }
 });
 // Drawing rope and move hook
-function drawRope() {
-  const dx = Math.cos(angle) * ropeLength;
-  const dy = Math.sin(angle) * ropeLength;
+//function drawRope() {
+ // const dx = Math.cos(angle) * ropeLength;
+ // const dy = Math.sin(angle) * ropeLength;
 
-  endX = startX + dx;
-  endY = startY + dy;
+  //endX = startX + dx;
+ // endY = startY + dy;
+
+ // rope.style.left = `${startX}px`;
+ // rope.style.top = `${startY}px`;
+  //rope.style.width = `${ropeLength}px`;
+ // rope.style.transform = `rotate(${angle}rad)`;
+
+  //hook.style.left = `${endX}px`;
+ // hook.style.top = `${endY}px`;
+//}
+
+// Alireza: rotate the hook around its connection to the rope.
+function drawRope() {
+  endX = startX + Math.cos(angle) * ropeLength;
+  endY = startY + Math.sin(angle) * ropeLength;
 
   rope.style.left = `${startX}px`;
   rope.style.top = `${startY}px`;
@@ -270,7 +284,12 @@ function drawRope() {
 
   hook.style.left = `${endX}px`;
   hook.style.top = `${endY}px`;
-}
+
+  // The original hook image points downward.
+  const hookRotation = angle - Math.PI / 2;
+
+  hook.style.transform =
+    `translateX(-50%) rotate(${hookRotation}rad)`;
 
 // Checking whether hook touches a mine
 function checkCollision() {

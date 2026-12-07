@@ -152,12 +152,17 @@ const scoreDisplay = document.querySelector("#score");
 
 let ropeLength = 0;
 let maxLength = 900;
-let speed = 8;
+// Alireza: hook movement uses pixels per second.
+const launchSpeed = 180;
+const returnSpeed = 160;
+
+let lastFrameTime = performance.now();
+let targetReached = false;
 
 let angle = Math.PI / 2; // connecting the hook angle same as the rope angle by Alireza
 let stateHook = "idle";
 
-const rotationSpeed = 0.012; // Adjust this value to control the rotation speed of the hook by Alireza
+const rotationSpeed = 0.72; // Adjust this value to control the rotation speed of the hook by Alireza
 let rotatingLeft = false;
 let rotatingRight = false;
 
@@ -353,16 +358,28 @@ function getBoundaryDistance() {
 }
 
 // Main animation
-function animateRope() {
+function animateRope(timestamp = performance.now()) { // timestamp is used to make the rotation speed consistent across different frame rates by Alireza
   if (gameEnded) return; //Santosh part
+
+  const deltaTime = Math.min(
+    Math.max((timestamp - lastFrameTime) / 1000, 0),
+    0.05,
+  );
+
+  lastFrameTime = timestamp;
+
+  if (state.paused) {
+    animationFrameId = requestAnimationFrame(animateRope);
+    return;
+  } // added this to pause the game when the game is paused by Alireza
 
   if (stateHook === "idle" && !state.paused) {
     if (rotatingLeft) {
-      angle = Math.min(angle + rotationSpeed, Math.PI);
+      angle = Math.min(angle + rotationSpeed * deltaTime, Math.PI); // deltaTime is used to make the rotation speed consistent across different frame rates by Alireza
     }
 
     if (rotatingRight) {
-      angle = Math.max(angle - rotationSpeed, 0);
+      angle = Math.max(angle - rotationSpeed * deltaTime, 0); // deltaTime is used to make the rotation speed consistent across different frame rates by Alireza
     }
 
     getStartPosition();
@@ -372,7 +389,10 @@ function animateRope() {
   if (stateHook === "extending") {
     const boundaryDistance = getBoundaryDistance();
 
-    ropeLength = Math.min(ropeLength + speed, boundaryDistance);
+    ropeLength = Math.min(
+     ropeLength + launchSpeed * deltaTime,
+     boundaryDistance,
+    ); //change the speed of hook launching by Alireza
 
     drawRope();
 
@@ -382,7 +402,11 @@ function animateRope() {
       stateHook = "retracting";
     }
   } else if (stateHook === "retracting") {
-    ropeLength -= speed;
+    const weight = targetMine // connecting the weight of the hook to the weight of the mine for slow down hook speed when hook is carrying heavy minerals by Alireza
+    ? Math.max(1, Number(targetMine.dataset.weight) || 1)
+    : 1;
+
+    ropeLength -= (returnSpeed / weight) * deltaTime;
     if (ropeLength < 0) {
       ropeLength = 0;
     }
@@ -410,10 +434,10 @@ function animateRope() {
         targetMine = null;
 
         //Checking whether target score is reached (by santosh)
-        if (score >= targetScore) {
-          endGame("target");
-          return;
-        }
+        if (score >= targetScore && !targetReached) {
+         targetReached = true;
+         showMessage("Target reached! Keep mining for a high score!");
+        } // change this message to "Target reached! Keep mining for a high score!" by Alireza
       }
 
       stateHook = "idle";

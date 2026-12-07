@@ -245,7 +245,7 @@ document.addEventListener("keydown", function (event) {
     rotatingRight = true;
   }
 
-  if (event.code === "KeyC") {
+  if (event.code === "Space") { // change the button to space key for be more user friendly by Alireza
     event.preventDefault();
 
     getStartPosition();

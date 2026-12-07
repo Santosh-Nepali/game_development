@@ -301,7 +301,7 @@ function drawRope() {
 
   hook.style.transform =
     `translateX(-50%) rotate(${hookRotation}rad)`;
-
+} // Alireza: rotate the hook around its connection to the rope.
 // Checking whether hook touches a mine
 function checkCollision() {
   const hookX = endX;

@@ -433,12 +433,12 @@ animateRope(); // calling aninmateRope function
 // Implementing random minerals spawning in empty spaces.
 
 const mineralImages = [
-  { image: "/static/assets/images/small_gold.png", value: 25, size: 40, weight: 1.5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/big_gold.png", value: 50, size: 72, weight: 4, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/small_diamond.png", value: 75, size: 40, weight: 2, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/big_diamond.png", value: 100, size: 60, weight: 3, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/stone.png", value: 0, weight: 5, },
-  { image: "/static/assets/images/tnt.png", value: 0, weight: 1, },
+  { image: "/static/assets/images/small_gold.png", value: 25, size: 40, weight: 5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/big_gold.png", value: 50, size: 150, weight: 20, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/small_diamond.png", value: 75, size: 40, weight: 5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/big_diamond.png", value: 100, size: 100, weight: 25, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/stone.png", value: 0, size: 40, weight: 5, },
+  { image: "/static/assets/images/tnt.png", value: 0, size: 40, weight: 1, },
 ];
 function spawnMineral() {
   //const boardRect = board.getBoundingClientRect(); // calculating board size

@@ -401,22 +401,26 @@ animateRope(); // calling aninmateRope function
 // mineral pop codes starting here (santosh)
 //=====================================
 // Implementing random minerals spawning in empty spaces.
+
 const mineralImages = [
-  { image: "/static/assets/images/small_gold.png", value: 25 },
-  { image: "/static/assets/images/big_gold.png", value: 50 },
-  { image: "/static/assets/images/small_diamond.png", value: 75 },
-  { image: "/static/assets/images/big_diamond.png", value: 100 },
+  { image: "/static/assets/images/small_gold.png", value: 25, size: 32 },
+  { image: "/static/assets/images/big_gold.png", value: 50, size: 52 },
+  { image: "/static/assets/images/small_diamond.png", value: 75, size: 32 },
+  { image: "/static/assets/images/big_diamond.png", value: 100, size: 52 },
   { image: "/static/assets/images/stone.png", value: 0 },
   { image: "/static/assets/images/tnt.png", value: 0 },
 ];
-
 function spawnMineral() {
   //const boardRect = board.getBoundingClientRect(); // calculating board size
   //current board dimensions
   const boardWidth = board.clientWidth;
   const boardHeight = board.clientHeight;
 
-  const size = 40; // size of image mineral to disolay
+  // Selecting random minerals from the list
+  const selected =
+    mineralImages[Math.floor(Math.random() * mineralImages.length)];
+
+  const size = selected.size || 40; // size of image mineral to disolay
 
   // Mineral spawing boudaries
   const minX = 0;
@@ -434,15 +438,18 @@ function spawnMineral() {
     const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
       const left = parseFloat(mine.style.left);
       const top = parseFloat(mine.style.top);
+      const existingWidth = mine.offsetWidth;
+      const existingHeight = mine.offsetHeight;
 
-      return Math.abs(left - x) < size && Math.abs(top - y) < size;
+      return (
+        x < left + existingWidth &&
+        x + size > left &&
+        y < top + existingHeight &&
+        y + size > top
+      );
     });
 
     if (overlapping) continue;
-
-    // Selecting random minerals from the list
-    const selected =
-      mineralImages[Math.floor(Math.random() * mineralImages.length)];
 
     // CREATING MINERAL IMAGE
     const mineral = document.createElement("img");
@@ -489,16 +496,17 @@ const mineralInterval = setInterval(() => {
 
 // Keep existing minerals inside the board after resizing
 window.addEventListener("resize", () => {
-  const size = 40;
-
-  const maxX = Math.max(0, board.clientWidth - size);
-  const maxY = Math.max(0, board.clientHeight - size);
-
-  const minY = Math.min(board.clientHeight * 0.43, maxY);
-
-  board.querySelectorAll(".mine").forEach((mine) => {
+  
+    board.querySelectorAll(".mine").forEach((mine) => {
     let x = parseFloat(mine.style.left);
     let y = parseFloat(mine.style.top);
+
+    const width = mine.offsetWidth;
+    const height = mine.offsetHeight;
+
+    const maxX = Math.max(0, board.clientWidth - width);
+    const maxY = Math.max(0, board.clientHeight - height);
+    const minY = Math.min(board.clientHeight * 0.43, maxY);
 
     x = Math.max(0, Math.min(x, maxX));
     y = Math.max(minY, Math.min(y, maxY));

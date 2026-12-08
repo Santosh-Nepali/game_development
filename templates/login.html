@@ -55,13 +55,15 @@
           Forgot your password?
         </a>
 
-        <button type="submit" class="btn primary img-btn">
-          Login
-        </button>
+        <div class="auth-actions">
+          <button type="button" class="btn secondary img-btn">
+            <img src="{{ url_for('static', filename='assets/images/buttons/exit.webp') }}" alt="Exit"/>
+          </button>
 
-        <button type="button" class="btn secondary img-btn">
-          Exit
-        </button>
+          <button type="submit" class="btn primary img-btn">
+            <img src="{{ url_for('static', filename='assets/images/buttons/login.webp') }}" alt="Login"/>
+          </button>
+        </div>
 
         <p id="message" role="status"></p>
 

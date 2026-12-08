@@ -52,7 +52,7 @@
   height: 60px;
   padding: 12px 28px;
 
-  background: url("../assets/images/insert_text_box1.png")
+  background: url("../assets/images/textbox_login.webp")
     center / 100% 100% no-repeat;
 }
 
@@ -93,40 +93,14 @@
     text-shadow: 0 2px 2px #3b1f0a;
 }
 
-.login-page .btn {
-    width: 320px;
-    height: 75px;
-
-    padding: 0;
-    margin: 8px 0;
-
-    cursor: pointer;
-}
-
-.login-page .btn.primary {
-    color: transparent;
-
-    background-image: url("../assets/images/buttons/login.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    background-color: transparent;
-    border: none;
-}
-
-.login-page .btn.secondary {
-    color: transparent;
-
-    background-image: url("../assets/images/buttons/exit.webp");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    background-color: transparent;
-    border: none;
-
-    margin-top: 12px;
+.login-page .auth-actions .btn {
+  display: block;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  border: none;
+  background: transparent;
+  color: inherit;
 }
 
 .login-page #message {
@@ -141,4 +115,10 @@
   outline: 2px solid #fff3d1;
   outline-offset: 3px;
   border-radius: 12px;
+}
+/* Match autofilled inputs to the cream textbox interior. */
+.login-page .text-input input:-webkit-autofill {
+  -webkit-text-fill-color: #3b1f0a;
+  -webkit-box-shadow: 0 0 0 1000px #fff0c8 inset;
+  caret-color: #3b1f0a;
 }

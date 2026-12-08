@@ -58,3 +58,26 @@
     transition: none;
   }
 }
+/* Exit on the left, primary action on the right. */
+.auth-actions {
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin: 20px 0 0;
+}
+
+.auth-actions > .img-btn {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  margin: 0;
+}
+
+.auth-actions > .img-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

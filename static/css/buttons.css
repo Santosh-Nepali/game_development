@@ -1,0 +1,60 @@
+.menu a,
+.img-btn,
+.main-menu-button {
+  display: block;
+  width: min(280px, 70vw);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.menu a img,
+.img-btn img,
+.main-menu-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hover */
+.menu a:hover,
+.img-btn:hover,
+.main-menu-button:hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* Click */
+.menu a:active,
+.img-btn:active,
+.main-menu-button:active {
+  transform: scale(0.97);
+}
+
+/* Keyboard focus */
+.menu a:focus-visible,
+.img-btn:focus-visible,
+.main-menu-button:focus-visible {
+  outline: 4px solid #ffd24a;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.img-btn {
+  margin: 1.25rem auto 0;
+}
+
+.main-menu-button {
+  width: min(280px, 65%);
+  margin: 16px auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a,
+  .img-btn,
+  .main-menu-button {
+    transition: none;
+  }
+}

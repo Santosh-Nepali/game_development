@@ -8,6 +8,7 @@
       rel="stylesheet"
       href="{{url_for('static', filename='css/gameover.css')}}"
     />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}" />
     <script
       src="{{url_for('static', filename='script/gameover.js')}}"
       defer
@@ -66,7 +67,10 @@
           height="646"
         />
       </a>
-      <a class="menu-link" href="#">Exit</a>
+      <a class="main-menu-button" href="{{ url_for('main_menu') }}">
+       <img
+        src="{{ url_for('static', filename='assets/images/buttons/main_menu.webp') }}" alt="Main Menu" />
+      </a>
     </main>
   </body>
 </html>

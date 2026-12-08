@@ -1,3 +1,4 @@
+@import url("./buttons.css");
 @import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&display=swap');
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -63,42 +64,6 @@ body {
     margin-top: 2rem;
 }
 
-/* ---------- Image buttons ---------- */
-.menu a,
-.img-btn {
-    display: block;
-    width: min(280px, 70vw);
-    transition: transform 0.15s ease, filter 0.15s ease;
-}
-.menu img,
-.img-btn img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-.menu a:hover,
-.img-btn:hover {
-    transform: translateY(-3px) scale(1.04);
-    filter: brightness(1.1);
-}
-.menu a:active,
-.img-btn:active { transform: scale(0.97); }
-
-.img-btn {
-    margin: 1.25rem auto 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-}
-
-.menu a:focus-visible,
-.img-btn:focus-visible {
-    outline: 4px solid var(--gold);
-    outline-offset: 4px;
-    border-radius: 16px;
-}
-
 /* ---------- Login / sign up panel ---------- */
 .panel {
     width: min(100%, 440px);
@@ -153,9 +118,3 @@ input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     .row { grid-template-columns: 1fr; gap: 0; }
     .panel { padding: 1.25rem; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .menu a, .img-btn { transition: none; }
-}
-
-

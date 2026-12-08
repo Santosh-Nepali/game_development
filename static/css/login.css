@@ -44,40 +44,35 @@
     display: none;
 }
 
-.login-page input[type="email"],
-.login-page input[type="password"] {
-    width: 330px;
-    height: 60px;
+/* Keep the image frame separate from the input. */
+.login-page .text-input {
+  box-sizing: border-box;
+  width: 330px;
+  max-width: 100%;
+  height: 60px;
+  padding: 12px 28px;
 
-    background-image: url("../assets/images/insert_text_box1.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    background-color: transparent;
-    border: none;
-
-    box-sizing: border-box;
-    padding: 0 30px;
-
-    color: #3b1f0a;
-    font-size: 16px;
+  background: url("../assets/images/insert_text_box1.png")
+    center / 100% 100% no-repeat;
 }
 
-.login-page input::placeholder {
-    color: #6b4a2b;
+.login-page .text-input input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 4px;
+
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #3b1f0a;
+  font: 16px "Trebuchet MS", sans-serif;
 }
 
-.login-page input:-webkit-autofill,
-.login-page input:-webkit-autofill:hover,
-.login-page input:-webkit-autofill:focus,
-.login-page input:-webkit-autofill:active {
-    -webkit-text-fill-color: #3b1f0a !important;
-    -webkit-box-shadow: 0 0 0 100px transparent inset !important;
-    background-image: url("../assets/images/insert_text_box1.png") !important;
-    background-size: 100% 100% !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
+.login-page .text-input input::placeholder {
+  color: #6b4a2b;
 }
 
 .login-page .field {
@@ -143,7 +138,7 @@
 }
 
 .login-page input:focus-visible {
-  outline: 3px solid #ffd24a;
+  outline: 2px solid #fff3d1;
   outline-offset: 3px;
   border-radius: 12px;
 }

@@ -126,3 +126,27 @@ input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     .row { grid-template-columns: 1fr; gap: 0; }
     .panel { padding: 1.25rem; }
 }
+/* Sign-up wooden board */
+.panel.signup-panel {
+  width: min(560px, 100%);
+  padding: 125px 55px 45px;
+
+  background: transparent
+    url("../assets/images/boards/board_signup.png")
+    center / 100% 100% no-repeat;
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.signup-panel h1 {
+  font-size: 22px;
+  margin: 12px 0 20px;
+}
+
+@media (max-width: 480px) {
+  .panel.signup-panel {
+    padding: 100px 30px 35px;
+  }
+}

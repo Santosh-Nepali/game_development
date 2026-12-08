@@ -56,7 +56,6 @@
 
     background-color: transparent;
     border: none;
-    outline: none;
 
     box-sizing: border-box;
     padding: 0 30px;
@@ -141,4 +140,10 @@
     margin-top: 10px;
 
     text-shadow: 0 2px 2px #3b1f0a;
+}
+
+.login-page input:focus-visible {
+  outline: 3px solid #ffd24a;
+  outline-offset: 3px;
+  border-radius: 12px;
 }

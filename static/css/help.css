@@ -309,12 +309,18 @@ input:focus-visible {
 /* Back to game link */
 
 .back-to-game {
-    display: inline-block;
-    margin-top: 25px;
-    color: #f4d58d;
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: bold;
+    display: block;
+    width: 180px;
+    margin: 15px auto 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.back-to-game img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* Responsive layout */
@@ -374,3 +380,4 @@ input:focus-visible {
         font-size: 16px;
     }
 }
+

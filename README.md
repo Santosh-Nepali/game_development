@@ -1,10 +1,10 @@
 # ⛏️ Mini Miner – Mining Adventure Game
 
-| 🚀 About Group Members                               |
-| ---------------------------------------------------- |
-| Name: Santosh Nepali, Gökhan Korkmaz, Alireza        |
-| University: Metropolia University of Applied Science |
-| Group: TXL26S1-B                                     |
+| 🚀 About Group Members                                   |
+| -------------------------------------------------------- |
+| **Name:** Santosh Nepali, Gökhan Korkmaz, Alireza        |
+| **University:** Metropolia University of Applied Science |
+| **Group:** TXL26S1-B                                     |
 
 ## 1. Project Description
 

@@ -60,7 +60,9 @@
         <button id="nextHelp" type="button">→</button>
       </nav>
 
-      <a class="back-to-game" href="/main-menu"> Back to Game </a>
+      <a class="back-to-game" href="{{ url_for('main_menu') }}">
+        Back to main menu
+      </a>
     </main>
 
     <script src="../static/main.js"></script>

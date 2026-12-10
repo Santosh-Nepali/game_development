@@ -122,3 +122,6 @@
   -webkit-box-shadow: 0 0 0 1000px #fff0c8 inset;
   caret-color: #3b1f0a;
 }
+.login-page .auth-actions .btn.primary {
+  flex: 1.1;
+}

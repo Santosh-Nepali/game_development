@@ -16,6 +16,9 @@ The main objective is to collect enough valuable minerals within the given time 
 
 Our goal was to develop an interactive, entertaining and responsive web-based game while applying our knowledge of frontend and backend development.
 
+![App Screenshot]
+()
+
 ## 2. Game Objective
 
 The main objective of Mini Miner is to collect valuable minerals and achieve the required target score before the countdown timer reaches zero.
@@ -207,4 +210,3 @@ We would like to acknowledge the contributions of all team members and appreciat
 ---
 
 **Thank you for playing Mini Miner! ⛏️💎**
-

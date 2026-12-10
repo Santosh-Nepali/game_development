@@ -105,7 +105,7 @@
         "email": "ks@ks.com",
         "password": "scrypt:32768:8:1$MIqTzmdlTDC2spNb$47f583353c4e243597b0c91e31b3b65c8d96a87d2267dcef9a3dc0d884634d494f60e093aab73355ebc59605e085a70ae3b00116ff1783af40b37d4113a218f8",
         "score": 775,
-        "coins": 700
+        "coins": 75
     },
     {
         "id": 13,

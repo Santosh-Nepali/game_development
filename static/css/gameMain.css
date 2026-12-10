@@ -440,4 +440,97 @@ dialog button {
   }
 }
 
+/* Pause menu */
+#pause-menu {
+  box-sizing: border-box;
+  width: min(440px, 90vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 125px 55px 55px;
+  overflow-y: auto;
 
+  border: none;
+  border-radius: 0;
+  background: transparent
+    url("../assets/images/boards/pause_board.png")
+    center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+#pause-menu::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(5px);
+}
+
+#pause-menu .pause-actions {
+  display: grid;
+  gap: 18px;
+}
+
+#pause-menu .pause-actions > #restart {
+  margin-bottom: 12px;
+}
+
+#pause-menu .pause-actions > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 84px;
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+#pause-menu .pause-actions img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#pause-menu #resume img,
+#pause-menu #restart img {
+  object-fit: cover;
+  object-position: center;
+}
+
+#pause-menu .pause-actions > *:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+#pause-menu .pause-actions > *:active {
+  transform: scale(0.97);
+}
+
+#pause-menu .pause-actions > *:focus-visible {
+  outline: none;
+  filter: brightness(1.15);
+}
+
+@media (max-width: 480px) {
+  #pause-menu {
+    padding: 110px 40px 45px;
+  }
+
+  #pause-menu .pause-actions {
+    gap: 14px;
+  }
+
+  #pause-menu .pause-actions > * {
+    height: auto;
+    aspect-ratio: 4 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pause-menu .pause-actions > * {
+    transition: none;
+  }
+}

@@ -208,18 +208,16 @@ let endY = 0;
 // Calculate hook starting position
 //function getStartPosition() {
 //  const boardRect = board.getBoundingClientRect();
- // const anchorRect = anchor.getBoundingClientRect();
+// const anchorRect = anchor.getBoundingClientRect();
 
- // startX = anchorRect.left + anchorRect.width / 2 - boardRect.left;
- // startY = anchorRect.top - boardRect.top;
+// startX = anchorRect.left + anchorRect.width / 2 - boardRect.left;
+// startY = anchorRect.top - boardRect.top;
 //}
 
 // Alireza: connect the hook to the winch cable.
 function getStartPosition() {
   const boardRect = board.getBoundingClientRect();
-  const cableRect = document
-    .querySelector(".cable")
-    .getBoundingClientRect();
+  const cableRect = document.querySelector(".cable").getBoundingClientRect();
 
   startX = cableRect.left + cableRect.width / 2 - boardRect.left;
   startY = cableRect.bottom - boardRect.top;
@@ -261,7 +259,8 @@ document.addEventListener("keydown", function (event) {
     rotatingRight = true;
   }
 
-  if (event.code === "Space") { // change the button to space key for be more user friendly by Alireza
+  if (event.code === "Space") {
+    // change the button to space key for be more user friendly by Alireza
     event.preventDefault();
 
     getStartPosition();
@@ -273,19 +272,19 @@ document.addEventListener("keydown", function (event) {
 });
 // Drawing rope and move hook
 //function drawRope() {
- // const dx = Math.cos(angle) * ropeLength;
- // const dy = Math.sin(angle) * ropeLength;
+// const dx = Math.cos(angle) * ropeLength;
+// const dy = Math.sin(angle) * ropeLength;
 
-  //endX = startX + dx;
- // endY = startY + dy;
+//endX = startX + dx;
+// endY = startY + dy;
 
- // rope.style.left = `${startX}px`;
- // rope.style.top = `${startY}px`;
-  //rope.style.width = `${ropeLength}px`;
- // rope.style.transform = `rotate(${angle}rad)`;
+// rope.style.left = `${startX}px`;
+// rope.style.top = `${startY}px`;
+//rope.style.width = `${ropeLength}px`;
+// rope.style.transform = `rotate(${angle}rad)`;
 
-  //hook.style.left = `${endX}px`;
- // hook.style.top = `${endY}px`;
+//hook.style.left = `${endX}px`;
+// hook.style.top = `${endY}px`;
 //}
 
 // Alireza: rotate the hook around its connection to the rope.
@@ -304,10 +303,54 @@ function drawRope() {
   // The original hook image points downward.
   const hookRotation = angle - Math.PI / 2;
 
-  hook.style.transform =
-    `translateX(-50%) rotate(${hookRotation}rad)`;
+  hook.style.transform = `translateX(-50%) rotate(${hookRotation}rad)`;
 } // Alireza: rotate the hook around its connection to the rope.
-// Checking whether hook touches a mine
+
+// Gökhan: Remove TNT and nearby minerals when an explosion happens.
+function explodeTNT(tnt) {
+  // Gökhan: Get the position and dimensions of the TNT.
+  const tntRect = tnt.getBoundingClientRect();
+
+  // Gökhan: Calculate the centre point of the TNT.
+  const centerX = tntRect.left + tntRect.width / 2;
+  const centerY = tntRect.top + tntRect.height / 2;
+
+  // Gökhan: Create the visual explosion at the TNT position.
+  const explosion = document.createElement("div");
+  explosion.classList.add("explosion");
+
+  explosion.style.left = `${centerX - board.getBoundingClientRect().left}px`;
+  explosion.style.top = `${centerY - board.getBoundingClientRect().top}px`;
+
+  board.appendChild(explosion);
+  // Gökhan: Remove TNT immediately when the explosion starts.
+  tnt.remove();
+
+  // Gökhan: Set the explosion radius in pixels.
+  const explosionRadius = 130;
+
+  // Gökhan: Remove nearby minerals after the animation finishes.
+  explosion.addEventListener("animationend", () => {
+    const mines = board.querySelectorAll(".mine");
+
+    for (const mine of mines) {
+      const mineRect = mine.getBoundingClientRect();
+
+      const mineX = mineRect.left + mineRect.width / 2;
+      const mineY = mineRect.top + mineRect.height / 2;
+
+      const distance = Math.hypot(mineX - centerX, mineY - centerY);
+
+      if (distance <= explosionRadius) {
+        mine.remove();
+      }
+    }
+
+    explosion.remove();
+  });
+}
+
+// Check whether the hook touches a mineral or TNT.
 function checkCollision() {
   const hookX = endX;
   const hookY = endY;
@@ -324,6 +367,15 @@ function checkCollision() {
     const bottom = mineRect.bottom - boardRect.top;
 
     if (hookX >= left && hookX <= right && hookY >= top && hookY <= bottom) {
+      //Gökhan:  Check if the hook has touched TNT.
+      if (mine.dataset.type === "tnt") {
+        explodeTNT(mine);
+        targetMine = null;
+        stateHook = "retracting";
+        return;
+      }
+
+      // Handle normal mineral collection.
       targetMine = mine;
       stateHook = "retracting";
       return;
@@ -358,7 +410,8 @@ function getBoundaryDistance() {
 }
 
 // Main animation
-function animateRope(timestamp = performance.now()) { // timestamp is used to make the rotation speed consistent across different frame rates by Alireza
+function animateRope(timestamp = performance.now()) {
+  // timestamp is used to make the rotation speed consistent across different frame rates by Alireza
   if (gameEnded) return; //Santosh part
 
   const deltaTime = Math.min(
@@ -390,8 +443,8 @@ function animateRope(timestamp = performance.now()) { // timestamp is used to ma
     const boundaryDistance = getBoundaryDistance();
 
     ropeLength = Math.min(
-     ropeLength + launchSpeed * deltaTime,
-     boundaryDistance,
+      ropeLength + launchSpeed * deltaTime,
+      boundaryDistance,
     ); //change the speed of hook launching by Alireza
 
     drawRope();
@@ -403,8 +456,8 @@ function animateRope(timestamp = performance.now()) { // timestamp is used to ma
     }
   } else if (stateHook === "retracting") {
     const weight = targetMine // connecting the weight of the hook to the weight of the mine for slow down hook speed when hook is carrying heavy minerals by Alireza
-    ? Math.max(1, Number(targetMine.dataset.weight) || 1)
-    : 1;
+      ? Math.max(1, Number(targetMine.dataset.weight) || 1)
+      : 1;
 
     ropeLength -= (returnSpeed / weight) * deltaTime;
     if (ropeLength < 0) {
@@ -435,8 +488,8 @@ function animateRope(timestamp = performance.now()) { // timestamp is used to ma
 
         //Checking whether target score is reached (by santosh)
         if (score >= targetScore && !targetReached) {
-         targetReached = true;
-         showMessage("Target reached! Keep mining for a high score!");
+          targetReached = true;
+          showMessage("Target reached! Keep mining for a high score!");
         } // change this message to "Target reached! Keep mining for a high score!" by Alireza
       }
 
@@ -457,13 +510,44 @@ animateRope(); // calling aninmateRope function
 // Implementing random minerals spawning in empty spaces.
 
 const mineralImages = [
-  { image: "/static/assets/images/small_gold.png", value: 25, size: 50, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/big_gold.png", value: 50, size: 100, weight: 5, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/small_diamond.png", value: 75, size: 50, weight: 1, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/big_diamond.png", value: 100, size: 100, weight: 3, }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-  { image: "/static/assets/images/stone.png", value: 0, size: 65, weight: 5, },
-  {image: "/static/assets/images/big_stone.png", value: 0, size: 100, weight: 4,},
-  { image: "/static/assets/images/tnt.png", value: 0, size: 90, weight: 1, },
+  {
+    image: "/static/assets/images/small_gold.png",
+    value: 25,
+    size: 50,
+    weight: 1,
+  }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  {
+    image: "/static/assets/images/big_gold.png",
+    value: 50,
+    size: 100,
+    weight: 5,
+  }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  {
+    image: "/static/assets/images/small_diamond.png",
+    value: 75,
+    size: 50,
+    weight: 1,
+  }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  {
+    image: "/static/assets/images/big_diamond.png",
+    value: 100,
+    size: 100,
+    weight: 3,
+  }, // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+  { image: "/static/assets/images/stone.png", value: 0, size: 50, weight: 5 },
+  {
+    image: "/static/assets/images/big_stone.png",
+    value: 0,
+    size: 100,
+    weight: 4,
+  },
+  {
+    image: "/static/assets/images/tnt.png",
+    value: 0,
+    size: 80,
+    weight: 1,
+    type: "tnt",
+  },
 ];
 function spawnMineral() {
   //const boardRect = board.getBoundingClientRect(); // calculating board size
@@ -491,16 +575,16 @@ function spawnMineral() {
 
     // Check whether another mineral is too close
     //const overlapping = [...board.querySelectorAll(".mine")].some((mine) => {
-     // const left = parseFloat(mine.style.left);
-     // const top = parseFloat(mine.style.top);
+    // const left = parseFloat(mine.style.left);
+    // const top = parseFloat(mine.style.top);
     //  const existingWidth = mine.offsetWidth;
-      //const existingHeight = mine.offsetHeight;
+    //const existingHeight = mine.offsetHeight;
 
-     // return (
+    // return (
     //    x + size > left &&
     //    y < top + existingHeight &&
-     //   y + size > top
-     // );
+    //   y + size > top
+    // );
     //});
 
     // Alireza: keep a minimum gap between spawned items.
@@ -527,8 +611,9 @@ function spawnMineral() {
     mineral.src = selected.image;
     mineral.className = "mine mineral";
     mineral.dataset.value = selected.value;
-    mineral.dataset.weight = selected.weight; // add wehight property for slow down hook speed when hook is carrying heavy minerals by Alireza
-    
+    mineral.dataset.weight = selected.weight; // add weight property for slow down hook speed when hook is carrying heavy minerals by Alireza
+    mineral.dataset.type = selected.type || "mineral"; // Gökhan: Identify TNT separately so it can trigger an explosion on collision.
+
     Object.assign(mineral.style, {
       position: "absolute",
       width: `${size}px`,
@@ -567,8 +652,7 @@ const mineralInterval = setInterval(() => {
 
 // Keep existing minerals inside the board after resizing
 window.addEventListener("resize", () => {
-  
-    board.querySelectorAll(".mine").forEach((mine) => {
+  board.querySelectorAll(".mine").forEach((mine) => {
     let x = parseFloat(mine.style.left);
     let y = parseFloat(mine.style.top);
 

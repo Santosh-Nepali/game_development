@@ -96,7 +96,7 @@
         "email": "test@test.com",
         "password": "scrypt:32768:8:1$Qtv3yh0wCl0nlr0m$588aab8693da9aa0250b12d74b3c6eac5e1c44a2b3e4b7ab22e46f19b57b2cea99bfbb3e2797642b1cd6c982382848dc52c21116ab1fe3a6c45066f5a9e02770",
         "score": 725,
-        "coins": 725
+        "coins": 75
     },
     {
         "id": 12,

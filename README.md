@@ -295,6 +295,8 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 
 **Completion Date:** 04 December 2026
 
+### Project Update: Allocation of time out and target achievement within given time
+
 **Implementation Status:**
 
 - Time Expiration: The game ends automatically when the allocated time runs out is completed

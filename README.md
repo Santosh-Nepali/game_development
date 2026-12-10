@@ -1,10 +1,10 @@
 # ⛏️ Mini Miner – Mining Adventure Game
 
-🚀 About Group Members:
-Name: Santosh Nepali, Alireza, Gökhan Korkmaz
-University: Metropolia University of Applied Science
-Faculty of Technology, Bachelor of Information Technology
-Group: TXL26S1-B
+| 🚀 About Group Members                               |
+| ---------------------------------------------------- |
+| Name: Santosh Nepali, Gökhan Korkmaz, Alireza        |
+| University: Metropolia University of Applied Science |
+| Group: TXL26S1-B                                     |
 
 ## 1. Project Description
 
@@ -97,8 +97,9 @@ Make sure you have installed:
 - Python 3
 - Git
 - A web browser (Chrome, Firefox, Edge, etc.)
+- Install Flask
 
-### Step 1: Clone the repository
+### Step (i): Clone the repository
 
 Open your terminal and run:
 
@@ -112,13 +113,13 @@ Navigate to the project directory:
 cd YOUR_PROJECT_FOLDER
 ```
 
-### Step 2: Create a virtual environment
+### Step (ii): Create a virtual environment
 
 ```bash
 python3 -m venv venv
 ```
 
-### Step 3: Activate the virtual environment
+### Step (iii): Activate the virtual environment
 
 **macOS / Linux:**
 
@@ -132,13 +133,13 @@ source venv/bin/activate
 venv\Scripts\activate
 ```
 
-### Step 4: Install dependencies
+### Step (iv): Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Start the Flask application
+### Step (v): Start the Flask application
 
 Run the following command:
 
@@ -146,7 +147,7 @@ Run the following command:
 python app.py
 ```
 
-### Step 6: Open the game
+### Step (vi): Open the game
 
 Open your browser and visit:
 
@@ -159,13 +160,14 @@ You should now be able to access and play Mini Miner.
 ## 6. How to Play
 
 1. Open the application in your browser.
-2. Start the game using the Start Game button.
-3. Use the **arrow** keys to move hook.
-4. Press **space bar** to launch the hook.
-5. Aim for valuable minerals such as gold and diamonds.
-6. Collect coins and points by retrieving minerals.
-7. Use available coins to upgrade your mining equipment.(future work)
-8. Reach the required target score before the timer expires.
+2. Sign up if you are new user or login if you have registered user.
+3. Start the game using the Start Game button.
+4. Use the **arrow** keys to move hook.
+5. Press **space bar** to launch the hook.
+6. Aim for valuable minerals such as gold and diamonds.
+7. Collect coins and points by retrieving minerals.
+8. Use available coins to upgrade your mining equipment.(future work)
+9. Reach the required target score before the timer expires.
 
 **Tip:** Plan the movements carefully and prioritise valuable minerals to maximise score within the available time.
 

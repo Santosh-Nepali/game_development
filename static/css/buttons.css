@@ -81,3 +81,7 @@
   width: 100%;
   height: auto;
 }
+
+#exit-game {
+  width: min(360px, 85vw);
+}

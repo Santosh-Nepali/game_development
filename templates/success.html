@@ -23,36 +23,64 @@
         alt="MiniMiner"
       />
 
-      <h1>YOU WIN!</h1>
+      <h1 class="win-title">
+        <img
+          src="{{ url_for('static', filename='assets/images/boards/you_win.png') }}"
+          alt="You Win!"
+        />
+      </h1>
+
       <p class="subtitle">Target reached. Great mining!</p>
 
-      <dl class="results">
-        <div>
-          <dt>Level completed</dt>
-          <dd id="level">1</dd>
+      <section class="results" aria-label="Final results">
+        <div class="result-card">
+          <img
+            src="{{ url_for('static', filename='assets/images/boards/result_level.png') }}"
+            alt="Level completed"
+          />
+          <span id="level" class="result-value">1</span>
         </div>
-        <div>
-          <dt>Final score</dt>
-          <dd id="score">0</dd>
+
+        <div class="result-card">
+          <img
+            src="{{ url_for('static', filename='assets/images/boards/result_score.png') }}"
+            alt="Final score"
+          />
+          <span id="score" class="result-value">0</span>
         </div>
-        <div>
-          <dt>Target score</dt>
-          <dd id="target">0</dd>
+
+        <div class="result-card">
+          <img
+            src="{{ url_for('static', filename='assets/images/boards/result_target.png') }}"
+            alt="Target score"
+          />
+          <span id="target" class="result-value">0</span>
         </div>
-        <div>
-          <dt>Coins collected</dt>
-          <dd id="coins">0</dd>
+
+        <div class="result-card">
+          <img
+            src="{{ url_for('static', filename='assets/images/boards/result_coins.png') }}"
+            alt="Coins collected"
+          />
+          <span id="coins" class="result-value">0</span>
         </div>
-      </dl>
+      </section>
 
       <p class="coming-soon">More levels are coming soon!</p>
 
       <nav class="actions" aria-label="Game results actions">
-        <a class="img-btn play-again" href="{{ url_for('gameMain') }}">
+        <a
+          class="img-btn play-again"
+          id="play-again"
+          href="{{ url_for('gameMain') }}"
+        >
           <img
-            src="{{ url_for('static', filename='assets/images/buttons/play_again_simple.webp') }}"
+            src="{{ url_for('static', filename='assets/images/buttons/play_again_final_level.webp') }}"
             alt="Play Again"
           />
+          <span id="replay-timer" class="replay-timer" aria-hidden="true">
+            10
+          </span>
         </a>
 
         <a class="img-btn" href="{{ url_for('main_menu') }}">

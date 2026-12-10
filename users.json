@@ -122,7 +122,7 @@
         "lastName": "Mohamady",
         "email": "ali.rm997@gmail.com",
         "password": "scrypt:32768:8:1$63SrtjfUP9GJBtzB$17e3d11df629fe5df7f041e7773e630bec4751d010f9a772b5e3ff487c0cd938f6e17ae97c1fe9bc65ffc666fd242c2e8e37d882e69ffe8d8631ffc879f37637",
-        "score": 100,
-        "coins": 100
+        "score": 1300,
+        "coins": 1300
     }
 ]

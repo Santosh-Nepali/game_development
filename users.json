@@ -94,9 +94,9 @@
         "firstName": "G\u00f6khan",
         "lastName": "Korkmaz",
         "email": "test@test.com",
-        "password": "scrypt:32768:8:1$Qtv3yh0wCl0nlr0m$588aab8693da9aa0250b12d74b3c6eac5e1c44a2b3e4b7ab22e46f19b57b2cea99bfbb3e2797642b1cd6c982382848dc52c21116ab1fe3a6c45066f5a9e02770",
+        "password": "scrypt:32768:8:1$G8CYu3hgq28KEJb5$3bb5046b97e34d6d775c6b1b1f7132b15510e6d0453b5d7e3fe4e9f271a465d2e91c87bb6f1c057b26be82a79621494edd38511bf91703a863b74025635be64e",
         "score": 725,
-        "coins": 75
+        "coins": 625
     },
     {
         "id": 12,
@@ -115,5 +115,14 @@
         "password": "scrypt:32768:8:1$hegVIEd76ZCh8tV2$dc6408c3315a4f048a41d9e88e6c093939f75767f75496a99a432aa664a9c38dcd25b22e13e66e41eb097da3525a84e3a79dbaac08eebb2ee398c4dfe3042f55",
         "score": 750,
         "coins": 600
+    },
+    {
+        "id": 14,
+        "firstName": "Alireza",
+        "lastName": "Mohamady",
+        "email": "ali.rm997@gmail.com",
+        "password": "scrypt:32768:8:1$63SrtjfUP9GJBtzB$17e3d11df629fe5df7f041e7773e630bec4751d010f9a772b5e3ff487c0cd938f6e17ae97c1fe9bc65ffc666fd242c2e8e37d882e69ffe8d8631ffc879f37637",
+        "score": 0,
+        "coins": 0
     }
 ]

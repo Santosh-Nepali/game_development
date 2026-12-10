@@ -10,6 +10,11 @@
     />
     <link 
       rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}"/>
+    <script
+      src="{{ url_for('static', filename='script/welcome.js') }}"
+      defer
+      >
+    </script>  
   </head>
 
   <body>
@@ -40,6 +45,14 @@
           />
         </a>
       </nav>
+      <button type="button" class="img-btn" id="exit-game">
+        <img
+          src="{{ url_for('static', filename='assets/images/buttons/exit_game1.png') }}"
+          alt="Exit Game"
+         />
+      </button>
+
+      <p id="exit-message" role="status"></p>
     </main>
   </body>
 </html>

@@ -4,7 +4,7 @@ const initialState = {
   coins: 0,
   winch: 1,
   hook: 1,
-  time: 90,
+  time: 120,
   paused: false,
 };
 

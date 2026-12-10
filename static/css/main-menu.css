@@ -99,7 +99,7 @@
 }
 
 .secondary-button {
-    width: 230px;
+    width: 250px;
     height: auto;
 }
 
@@ -119,4 +119,74 @@
     .main-menu {
         transform: scale(0.8);
     }
+}
+
+/* Main menu button appearance */
+.exit-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.exit-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.secondary-buttons a {
+  display: block;
+}
+
+.start-game-button,
+.secondary-button,
+.exit-button img {
+  display: block;
+  cursor: pointer;
+  transition: scale 0.15s ease, filter 0.15s ease;
+}
+
+/* Hover */
+.main-menu a:hover .start-game-button,
+.secondary-buttons a:hover .secondary-button,
+.exit-button:hover img {
+  scale: 1.04;
+  filter: brightness(1.1);
+}
+
+/* Click */
+.main-menu a:active .start-game-button,
+.secondary-buttons a:active .secondary-button,
+.exit-button:active img {
+  scale: 0.97;
+}
+
+/* Keyboard focus */
+.main-menu a:focus-visible img,
+.exit-button:focus-visible {
+  outline: 2px solid #fff3d1;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-game-button,
+  .secondary-button,
+  .exit-button img {
+    transition: none;
+  }
+}
+.start-game-button {
+  transform-origin: center;
+}
+
+.main-menu a:hover .start-game-button {
+  scale: 1;
+  transform: translateX(-50%) scale(1.04);
+}
+
+.main-menu a:active .start-game-button {
+  scale: 1;
+  transform: translateX(-50%) scale(0.97);
 }

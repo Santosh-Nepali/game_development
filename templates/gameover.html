@@ -38,20 +38,27 @@
           <div class="results">
             <dl class="stats">
               <div class="stat">
-                <dt>Level reached</dt>
+                <dt class="visually-hidden">Level reached</dt>
+                <img src="{{ url_for('static', filename='assets/images/boards/level_reached_GO.webp') }}" alt="" />  
                 <dd id="level">1</dd>
               </div>
+
               <div class="stat">
-                <dt>Final score</dt>
+               <dt class="visually-hidden">Final score</dt>
+               <img src="{{ url_for('static', filename='assets/images/boards/final_score_GO.webp') }}" alt="" />
                 <dd id="score">0</dd>
               </div>
-              <div class="stat">
-                <dt>Target score</dt>
-                <dd id="target">700</dd>
-              </div>
-              <div class="stat">
-                <dt>Coins</dt>
-                <dd id="coins">0</dd>
+
+             <div class="stat">
+               <dt class="visually-hidden">Target score</dt>
+               <img src="{{ url_for('static', filename='assets/images/boards/target_score_GO.webp') }}" alt="" />
+               <dd id="target">700</dd>
+             </div>
+
+             <div class="stat">
+               <dt class="visually-hidden">Coins</dt>
+               <img src="{{ url_for('static', filename='assets/images/boards/coins_GO.png') }}" alt="" />
+               <dd id="coins">0</dd>
               </div>
             </dl>
           </div>

@@ -20,21 +20,31 @@ async function loadScores() {
     const data = await response.json();
     scoreTable.innerHTML = "";
 
-    // Player rows
-    data.top_users.forEach((user, index) => {
-      const row = document.createElement("div");
-      row.className = "table-row";
+    // Vertical centres of the ten boxes in the board image.
+const rowCentres = [
+  29.15, 36.41, 43.68, 50.40, 56.95,
+  62.78, 69.06, 75.07, 80.99, 87.17,
+];
 
-      const values = ["", user.name, user.score, user.coins];
+data.top_users.slice(0, 10).forEach((user, index) => {
+  const row = document.createElement("div");
+  row.className = "table-row";
+  row.style.top = `${rowCentres[index]}%`;
+  row.setAttribute("role", "row");
 
-      values.forEach((value) => {
-        const cell = document.createElement("span");
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
+  const values = ["", user.name, user.score, user.coins];
 
-      scoreTable.appendChild(row);
-    });
+  values.forEach((value) => {
+    const cell = document.createElement("span");
+    cell.textContent = value ?? "";
+    cell.title = String(value ?? "");
+    cell.setAttribute("role", "cell");
+    row.appendChild(cell);
+  });
+
+  scoreTable.appendChild(row);
+});
+
   } catch (error) {
     console.error("Error loading high scores:", error);
     scoreTable.textContent = "Unable to load high scores.";

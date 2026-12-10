@@ -27,13 +27,8 @@
         <div class="table" id="scoreTable" role="table"></div>
       </div>
 
-      <a class="exit" href="main-menu">
-        <img
-          src="{{url_for('static', filename='assets/images/buttons/exit.webp')}}"
-          alt="Exit"
-          width="631"
-          height="242"
-        />
+      <a class="exit" href="{{ url_for('main_menu') }}">
+        <img src="{{ url_for('static', filename='assets/images/buttons/back_to_main_menu.png') }}" alt="Back to Main Menu"/>
       </a>
     </main>
   </body>

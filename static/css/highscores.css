@@ -45,37 +45,42 @@ body::before {
 
 .table {
   position: absolute;
-  top: 26%;
-  left: 15%;
-  width: 76%;
-  height: 65%;
-  display: grid;
-  grid-template-rows: repeat(10, 0.5fr);
+  inset: 0;
 }
 
 .table-row {
+  position: absolute;
+  left: 5.3%;
+  width: 90.2%;
+  height: 6%;
+  transform: translateY(-50%);
+
   display: grid;
-  grid-template-columns: 0.6fr 2fr 2fr 1fr;
+  grid-template-columns: 18% 36% 24% 22%;
   align-items: center;
   text-align: center;
-  width: 100%;
 }
 
 .table-row span {
-  font-family: Arial, sans-serif;
-  font-size: clamp(18px, 1.3vw, 22px);
-  font-weight: bold;
+  display: block;
+  min-width: 0;
+  padding: 0 8px;
+
   color: #3b1f0a;
+  font-family: Arial, sans-serif;
+  font-size: clamp(11px, 1.25vw, 22px);
+  font-weight: 700;
+  line-height: 1.1;
+
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 0 6px;
 }
 
 /* ---------- Exit button ---------- */
 .exit {
   display: block;
-  width: min(190px, 48vw);
+  width: min(320px, 70vw);
   margin: 1.25rem auto 0;
   transition:
     transform 0.15s ease,

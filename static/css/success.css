@@ -21,7 +21,7 @@ body {
 
 .success-board {
   width: min(560px, 60vw, 78svh);
-  padding: 28px 40px 36px;
+  padding: 48px 48px 64px;
   text-align: center;
 
   background:
@@ -31,13 +31,13 @@ body {
 
 .logo {
   display: block;
-  width: 44%;
+  width: 40%;
   height: auto;
-  margin: 0 auto 8px;
+  margin: 0 auto 2px;
 }
 
 .win-title {
-  width: 86%;
+  width: 80%;
   margin: 0 auto;
 }
 
@@ -111,7 +111,7 @@ body {
 .actions .play-again {
   position: relative;
   grid-column: 1 / -1;
-  width: 88%;
+  width: 82%;
   justify-self: center;
   container-type: inline-size;
 }
@@ -134,7 +134,7 @@ body {
 @media (max-width: 700px) {
   .success-board {
     width: min(480px, 100%, 78svh);
-    padding: 26px 28px 32px;
+    padding: 40px 36px 54px;
   }
 
   .results {

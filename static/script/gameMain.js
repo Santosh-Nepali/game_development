@@ -465,10 +465,18 @@ function animateRope(timestamp = performance.now()) {
     }
     drawRope();
 
+// Alireza: move the target mine with the hook after the hook is extended when it is being carried.
     if (targetMine) {
-      // Move the captured mine with the hook
-      targetMine.style.left = `${endX - targetMine.offsetWidth / 2}px`;
-      targetMine.style.top = `${endY - targetMine.offsetHeight / 2}px`;
+     const gripDistance = hook.offsetHeight * 0.75;
+
+      const itemX = endX + Math.cos(angle) * gripDistance;
+      const itemY = endY + Math.sin(angle) * gripDistance;
+
+     targetMine.style.left =
+        `${itemX - targetMine.offsetWidth / 2}px`;
+
+      targetMine.style.top =
+       `${itemY - targetMine.offsetHeight / 2}px`;
     }
 
     if (ropeLength <= 0) {

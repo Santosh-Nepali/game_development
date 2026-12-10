@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MiniMiner - How to Play</title>
-    <link href="../static/css/help.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/help.css') }}"
+    />
   </head>
 
   <body class="help-page">
@@ -12,37 +15,65 @@
       <h1>HOW TO PLAY</h1>
 
       <div class="help-content">
+
+        <!-- Game rules -->
         <section class="help-section active" id="rules">
-          <h2>How to Play</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-            vitae justo nec lorem tincidunt consequat.
+            - Sign up if you are a new user or log in if you have registered.<br />
+            - Start the game using the Start Game button.<br />
+            - Use the Left & Right Arrow keys to move the hook.<br />
+            - Press the space bar to launch the hook.<br />
+            - Aim for valuable minerals such as gold and diamonds.<br />
+            - Collect coins and points by retrieving minerals.<br />
+            - Reach the required target score before the timer expires.<br />
           </p>
         </section>
 
+        <!-- Treasure information -->
         <section class="help-section" id="treasure">
-          <h2>Treasure Values</h2>
-          <p>
-          * Sign up if you are new user or login if you have registered user.
-          * Start the game using the Start Game button.
-          * Use the Left & Right Arrow keys to move hook. 
-          * Press space bar to launch the hook.
-          * Aim for valuable minerals such as gold and diamonds.
-          * Collect coins and points by retrieving minerals.
-          * Use available coins to upgrade your mining equipment.(future work)
-          * Reach the required target score before the timer expires.
-          </p>
-        </section>
+          <div class="mineral-info">
 
-        <section class="help-section" id="upgrades">
-          <h2>Upgrades</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris
-            consequat, justo non tincidunt faucibus, lorem.
-          </p>
+            <div class="mineral-item">
+              <img
+                src="{{ url_for('static', filename='assets/images/small_gold.png') }}"
+                alt="Small Gold"
+              />
+              <h3>Small Gold</h3>
+              <p>25 points & 25 coins</p>
+            </div>
+
+            <div class="mineral-item">
+              <img
+                src="{{ url_for('static', filename='assets/images/big_gold.png') }}"
+                alt="Big Gold"
+              />
+              <h3>Big Gold</h3>
+              <p>50 points & 50 coins</p>
+            </div>
+
+            <div class="mineral-item">
+              <img
+                src="{{ url_for('static', filename='assets/images/small_diamond.png') }}"
+                alt="Small Diamond"
+              />
+              <h3>Small Diamond</h3>
+              <p>75 points & 75 coins</p>
+            </div>
+
+            <div class="mineral-item">
+              <img
+                src="{{ url_for('static', filename='assets/images/big_diamond.png') }}"
+                alt="Big Diamond"
+              />
+              <h3>Big Diamond</h3>
+              <p>100 points & 100 coins</p>
+            </div>
+
+          </div>
         </section>
       </div>
 
+      <!-- Help navigation -->
       <nav class="help-navigation">
         <button id="previousHelp" type="button">←</button>
 
@@ -54,16 +85,15 @@
           Treasure
         </button>
 
-        <button class="help-tab" data-section="upgrades" type="button">
-          Upgrades
-        </button>
-
         <button id="nextHelp" type="button">→</button>
       </nav>
 
-      <a class="back-to-game" href="main-menu.html"> Back to Game </a>
+      <a class="back-to-game" href="main-menu.html">Back to Game</a>
     </main>
 
-    <script src="../static/main.js"></script>
+    <script
+      src="{{ url_for('static', filename='script/help.js') }}"
+      defer
+    ></script>
   </body>
 </html>

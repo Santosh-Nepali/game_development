@@ -1,10 +1,10 @@
 # ⛏️ Mini Miner – Mining Adventure Game
 
-| 🚀 About Group Members                                   |
-| -------------------------------------------------------- |
-| **Name:** Santosh Nepali, Gökhan Korkmaz, Alireza        |
-| **University:** Metropolia University of Applied Science |
-| **Group:** TXL26S1-B                                     |
+| 🚀 About Group Members                                     |
+| ---------------------------------------------------------- |
+| **Name:** Santosh Nepali, Gökhan Korkmaz, Alireza Mohamady |
+| **University:** Metropolia University of Applied Science   |
+| **Group:** TXL26S1-B                                       |
 
 ## 1. Project Description
 
@@ -85,6 +85,7 @@ The project was developed using the following technologies:
 | Git                     | Version control                                              |
 | GitHub                  | Source code management and team collaboration                |
 | Trello                  | Project managenment tool used to plan, organize & track task |
+| whatsapp                | Project managenment tool used to plan, organize & track task |
 
 ## 5. Installation and Running Instructions
 
@@ -98,13 +99,14 @@ Make sure you have installed:
 - Git
 - A web browser (Chrome, Firefox, Edge, etc.)
 - Install Flask
+- IDE VS-Code Application
 
 ### Step (i): Clone the repository
 
 Open your terminal and run:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone PROJECT_GITHUB_REPOSITORY_URL
 ```
 
 Navigate to the project directory:
@@ -162,7 +164,7 @@ You should now be able to access and play Mini Miner.
 1. Open the application in your browser.
 2. Sign up if you are new user or login if you have registered user.
 3. Start the game using the Start Game button.
-4. Use the **arrow** keys to move hook.
+4. Use the **Left & Right Arrow** keys to move hook.
 5. Press **space bar** to launch the hook.
 6. Aim for valuable minerals such as gold and diamonds.
 7. Collect coins and points by retrieving minerals.
@@ -170,16 +172,6 @@ You should now be able to access and play Mini Miner.
 9. Reach the required target score before the timer expires.
 
 **Tip:** Plan the movements carefully and prioritise valuable minerals to maximise score within the available time.
-
-## 7. Team Members, Division of Work and Date
-
-The project was developed collaboratively by a team of three members. Each member contributed to different parts of the development process, including planning, implementation, testing and debugging.
-
-| Team Member    | Main Responsibilities                                                                              |
-| -------------- | -------------------------------------------------------------------------------------------------- |
-| Alireza        | Original game concept, graphics, visual assets and frontend/game development.                      |
-|                | Backend development using Python and Flask, game logic, integration, scoring system and debugging. |
-| Gökhan Korkmaz | Game development, implementation of assigned features, testing and project collaboration.          |
 
 **Main Responsibilities of Santosh Nepali**
 
@@ -325,8 +317,9 @@ Due to the project timeline, some additional features were left for future devel
 - Introducing additional minerals and obstacles.
 - Improving animations and sound effects.
 - Adding more equipment and upgrade options.
-- Implementing a global leaderboard.
+- Implementing authentication and cybersecure best practices for the existing password resets and sign up.
 - Improving the overall gameplay experience.
+- logout
 
 ## 10. Acknowledgements
 

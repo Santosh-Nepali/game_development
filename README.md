@@ -196,7 +196,7 @@ Due to the project timeline, some additional features were left for future devel
 - Introducing additional minerals and obstacles.
 - Improving animations and sound effects.
 - Adding more equipment and upgrade options.
-- Implementing authentication and cybersecure best practices for the existing password resets and sign up.
+- Implementing authentication and cybersecurity best practices for the existing sign-up and password reset functionalities.
 - Improving the overall gameplay experience.
 - logout
 

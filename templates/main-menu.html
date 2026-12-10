@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MiniMiner - Main Menu</title>
 
+    <script>
+      document.getElementById("menu-exit").addEventListener("click", () => {
+       window.close();
+      });
+    </script>
+    
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/main-menu.css') }}"
@@ -34,7 +40,7 @@
         Collect treasures - Reach your target<br />
         Beat the clock - Level Up!
       </p>
-      <a href="{{url_for('gameMain')}}">
+      <a href="{{ url_for('gameMain') }}">
         <img
           class="start-game-button"
           src="{{ url_for('static', filename='assets/images/buttons/start_game.png') }}"
@@ -43,13 +49,15 @@
       </a>
 
       <div class="secondary-buttons">
-        <img
-          class="secondary-button"
-          src="{{ url_for('static', filename='assets/images/buttons/how_to_play.webp') }}"
-          alt="How to Play"
-        />
+        <a href="{{ url_for('help_page') }}">
+          <img
+            class="secondary-button"
+            src="{{ url_for('static', filename='assets/images/buttons/how_to_play.webp') }}"
+            alt="How to Play"
+          />
+        </a>
 
-        <a href="highscore">
+        <a href="{{ url_for('highscore') }}">
           <img
             class="secondary-button"
             src="{{ url_for('static', filename='assets/images/buttons/high_scores.webp') }}"
@@ -58,11 +66,12 @@
         </a>
       </div>
 
-      <img
-        class="exit-button"
-        src="{{ url_for('static', filename='assets/images/buttons/exit.webp') }}"
-        alt="Exit"
-      />
+      <button type="button" class="exit-button" id="menu-exit">
+        <img
+          src="{{ url_for('static', filename='assets/images/buttons/exit_game.png') }}"
+          alt="Exit Game"
+        />
+      </button>
     </main>
   </body>
 </html>

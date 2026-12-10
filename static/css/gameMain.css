@@ -237,11 +237,28 @@ img {
   top: 0.5%;
   display: flex;
   gap: 1cqw;
+  z-index: 20;
 }
 
 .tool {
   width: 4.1cqw;
   height: 4.1cqw;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tool:hover {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+.tool:active {
+  transform: scale(0.94);
+}
+
+.tool:focus-visible {
+  outline: none;
+  filter: brightness(1.15);
 }
 
 /* Miner and machine */

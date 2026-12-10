@@ -23,14 +23,13 @@
         <section class="help-section" id="treasure">
           <h2>Treasure Values</h2>
           <p>
-          * Sign up if you are new user or login if you have registered user.
-          * Start the game using the Start Game button.
-          * Use the Left & Right Arrow keys to move hook. 
-          * Press space bar to launch the hook.
-          * Aim for valuable minerals such as gold and diamonds.
-          * Collect coins and points by retrieving minerals.
-          * Use available coins to upgrade your mining equipment.(future work)
-          * Reach the required target score before the timer expires.
+            * Sign up if you are new user or login if you have registered user.
+            * Start the game using the Start Game button. * Use the Left & Right
+            Arrow keys to move hook. * Press space bar to launch the hook. * Aim
+            for valuable minerals such as gold and diamonds. * Collect coins and
+            points by retrieving minerals. * Use available coins to upgrade your
+            mining equipment.(future work) * Reach the required target score
+            before the timer expires.
           </p>
         </section>
 
@@ -61,7 +60,9 @@
         <button id="nextHelp" type="button">→</button>
       </nav>
 
-      <a class="back-to-game" href="main-menu.html"> Back to Game </a>
+      <a class="back-to-game" href="{{ url_for('main_menu') }}">
+        Back to main menu
+      </a>
     </main>
 
     <script src="../static/main.js"></script>

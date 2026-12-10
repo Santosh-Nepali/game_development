@@ -34,6 +34,7 @@ def create_users_file():
         with open(USERS_FILE, "w") as file:
             json.dump([], file, indent=4)
 
+
 def get_current_user():
     if "user_id" not in session:
         return None
@@ -47,6 +48,7 @@ def get_current_user():
 
     return None
 
+
 # Temporary API endpoint for testing and retrieving the logged-in player's account details
 @app.route("/api/current-player")
 def current_player():
@@ -55,16 +57,19 @@ def current_player():
     if user is None:
         return jsonify({"success": False, "message": "Not logged in"}), 401
 
-    return jsonify({
-        "success": True,
-        "player": {
-            "id": user["id"],
-            "firstName": user["firstName"],
-            "lastName": user["lastName"],
-            "score": user["score"],
-            "coins": user["coins"]
+    return jsonify(
+        {
+            "success": True,
+            "player": {
+                "id": user["id"],
+                "firstName": user["firstName"],
+                "lastName": user["lastName"],
+                "score": user["score"],
+                "coins": user["coins"],
+            },
         }
-    })
+    )
+
 
 # Saves the player's highest game score to their account
 @app.route("/api/save-score", methods=["POST"])
@@ -76,13 +81,9 @@ def save_score():
     score = data.get("score")
     coins = data.get("coins")
 
-    if (
-        type(score) is not int or score < 0
-        or type(coins) is not int or coins < 0
-    ):
-   
+    if type(score) is not int or score < 0 or type(coins) is not int or coins < 0:
+
         return jsonify({"success": False, "message": "Invalid score or coins"}), 400
-    
 
     with open(USERS_FILE, "r") as file:
         users = json.load(file)
@@ -98,11 +99,7 @@ def save_score():
     with open(USERS_FILE, "w") as file:
         json.dump(users, file, indent=4)
 
-    return jsonify({
-        "success": True,
-        "score": user["score"],
-        "coins": user["coins"]
-    })
+    return jsonify({"success": True, "score": user["score"], "coins": user["coins"]})
 
 
 # rendering the signup page
@@ -215,6 +212,7 @@ def api_login():
 
     # Return the same error for an unknown email or incorrect password
     return jsonify({"success": False, "message": "Invalid email or password"}), 401
+
 
 # Forgot password API: checks whether the submitted email belongs to a registered user
 @app.route("/api/forgot-password", methods=["POST"])

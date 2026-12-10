@@ -171,7 +171,7 @@ You should now be able to access and play Mini Miner.
 
 **Tip:** Plan the movements carefully and prioritise valuable minerals to maximise score within the available time.
 
-## 7. Team Members and Division of Work
+## 7. Team Members, Division of Work and Date
 
 The project was developed collaboratively by a team of three members. Each member contributed to different parts of the development process, including planning, implementation, testing and debugging.
 
@@ -180,87 +180,11 @@ The project was developed collaboratively by a team of three members. Each membe
 | Alireza        | Original game concept, graphics, visual assets and frontend/game development.                      |
 |                | Backend development using Python and Flask, game logic, integration, scoring system and debugging. |
 | Gökhan Korkmaz | Game development, implementation of assigned features, testing and project collaboration.          |
-| Santosh        |                                                                                                    |
-|                |                                                                                                    |
 
-**Note:** Responsibilities were not completely isolated. Team members also supported each other, reviewed implementations, tested functionality and worked together to solve technical challenges.
-
-## 8. Development and Collaboration
-
-We used Git and GitHub to manage the source code and collaborate throughout the development process.
-
-Our development process included:
-
-- Dividing the project into smaller tasks.
-- Developing and testing individual features.
-- Sharing code and integrating different components.
-- Identifying and fixing bugs.
-- Testing the game locally before implementation.
-- Discussing improvements and resolving development challenges as a team.
-
-## 9. Future Improvements
-
-Due to the project timeline, some additional features were left for future development. Possible improvements include:
-
-- Adding more challenging levels.
-- Introducing additional minerals and obstacles.
-- Improving animations and sound effects.
-- Adding more equipment and upgrade options.
-- Implementing a global leaderboard.
-- Improving the overall gameplay experience.
-
-## 10. Acknowledgements
-
-This project was developed as part of the Programming Project 2 course at Metropolia University of Applied Sciences.
-
-We would like to acknowledge the contributions of all team members and appreciate the collaboration, knowledge sharing and teamwork that helped us bring Mini Miner to life.
-
----
-
-**Thank you for playing Mini Miner! ⛏️💎**
-
-## Tools Used
-
-Your project should use the following technologies:
-
-- **HTML** – structure and content
-- **CSS** – styling and responsive layout
-- **Vanilla JavaScript** – interaction and dynamic functionality
-- **Python + Flask** – backend functionality
-- **HTTP / API communication** – communication between frontend and backend
-- **Data storage on server side** – using e.g. text files/JSON
-- **At least one clear game mechanic**, where the user's actions affect the game state
-
-## Project idea
-
-## Application design and planning
-
-## Login Page (16.11.2026), Gökhan Korkmaz
-
-Implemented the Login page based on the prototype, including form validation, password recovery link and frontend login handling.
-
-## Login, help, main-menu and level2 pages done to be reviewed (24.11.2026), Gökhan Korkmaz
-
-The FE of pages mentioned above done and pushed for review. The changes will be implemented in accordance with the sprint review.
-
-## Login and Main Menu Renewed (26.11.2026), Gökhan Korkmaz
-
-Renewed the Login and Main Menu pages according to the game prototype. Implemented the Login page with dedicated CSS and JavaScript files,
-AJAX login handling and Flask integration. Updated the Main Menu layout and connected the required navigation.
-
-## Login Verification Implemented and Tested (30.11.2026), Gökhan Korkmaz
-
-Implemented Login verification with Flask and `users.json`. Tested successful and unsuccessful login attempts.
-
-## Forgot Password Functionality Implemented and Tested (30.11.2026), Gökhan Korkmaz
-
-Implemented Forgot Password functionality using Flask, AJAX, and users.json. Users can verify their email address and set a new password. The new password is hashed before being stored. Tested the complete password reset flow successfully, including login with the new password and rejection of the old password.
-
-## Forgot Password Functionality and Page Styling Implemented and Tested (30.11.2026), Gökhan Korkmaz
-
-Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
-
-## Project Update: Sign-Up Page – Project Structure and File Organization
+|---------------------------------------------------------------------------------------------------------------------|
+| Santosh |
+|---------------------------------------------------------------------------------------------------------------|
+| ## Project Update: Sign-Up Page – Project Structure and File Organization
 
 Established the initial project structure for the Sign-Up page by organizing the application files into separate directories. The project was structured to improve code organization, maintainability, and ease of future development.
 
@@ -378,7 +302,67 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 - Integration with the main game has been done
 
 **Completion Date:** 04 December 2026  
-**Responsible:** Santosh Nepali
+**Responsible:** Santosh Nepali| |
+| | |
+
+## 8. Development and Collaboration
+
+We used Git and GitHub to manage the source code and collaborate throughout the development process.
+
+Our development process included:
+
+- Dividing the project into smaller tasks.
+- Developing and testing individual features.
+- Sharing code and integrating different components.
+- Identifying and fixing bugs.
+- Testing the game locally before implementation.
+- Discussing improvements and resolving development challenges as a team.
+
+## 9. Future Improvements
+
+Due to the project timeline, some additional features were left for future development. Possible improvements include:
+
+- Adding more challenging levels.
+- Introducing additional minerals and obstacles.
+- Improving animations and sound effects.
+- Adding more equipment and upgrade options.
+- Implementing a global leaderboard.
+- Improving the overall gameplay experience.
+
+## 10. Acknowledgements
+
+This project was developed as part of the Programming Software-2 course at Metropolia University of Applied Sciences.
+
+We would like to acknowledge the contributions of all team members and appreciate the collaboration, knowledge sharing and teamwork that helped us bring Mini Miner to life.
+
+---
+
+**Thank you for playing Mini Miner! ⛏️💎**
+
+## Login Page (16.11.2026), Gökhan Korkmaz
+
+Implemented the Login page based on the prototype, including form validation, password recovery link and frontend login handling.
+
+## Login, help, main-menu and level2 pages done to be reviewed (24.11.2026), Gökhan Korkmaz
+
+The FE of pages mentioned above done and pushed for review. The changes will be implemented in accordance with the sprint review.
+
+## Login and Main Menu Renewed (26.11.2026), Gökhan Korkmaz
+
+Renewed the Login and Main Menu pages according to the game prototype. Implemented the Login page with dedicated CSS and JavaScript files,
+AJAX login handling and Flask integration. Updated the Main Menu layout and connected the required navigation.
+
+## Login Verification Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
+Implemented Login verification with Flask and `users.json`. Tested successful and unsuccessful login attempts.
+
+## Forgot Password Functionality Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
+Implemented Forgot Password functionality using Flask, AJAX, and users.json. Users can verify their email address and set a new password. The new password is hashed before being stored. Tested the complete password reset flow successfully, including login with the new password and rejection of the old password.
+
+## Forgot Password Functionality and Page Styling Implemented and Tested (30.11.2026), Gökhan Korkmaz
+
+Implemented Forgot Password functionality using Flask, AJAX, and `users.json`. Tested email verification and password reset successfully. Created `forgotPassword.css` and added the Mini Miner font and `main_board.webp` to the page layout. Reset Password button styling to be updated later.
 
 ## Game Mechanics Development and Flask Session Setup (05-06.12.2026), Gökhan Korkmaz
 

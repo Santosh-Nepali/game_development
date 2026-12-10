@@ -17,7 +17,7 @@ The main objective is to collect enough valuable minerals within the given time 
 Our goal was to develop an interactive, entertaining and responsive web-based game while applying our knowledge of frontend and backend development.
 
 ![App Screenshot]
-()
+(https://github.com/Santosh-Nepali/game_development/blob/main/static/assets/images/forreadme.png)
 
 ## 2. Game Objective
 

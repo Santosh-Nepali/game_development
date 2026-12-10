@@ -181,7 +181,7 @@ The project was developed collaboratively by a team of three members. Each membe
 |                | Backend development using Python and Flask, game logic, integration, scoring system and debugging. |
 | Gökhan Korkmaz | Game development, implementation of assigned features, testing and project collaboration.          |
 
-**Santosh**
+**Main Responsibilities of Santosh Nepali**
 
 ### Project Update: Sign-Up Page – Project Structure and File Organization
 
@@ -196,8 +196,7 @@ Established the initial project structure for the Sign-Up page by organizing the
 - Created `html` folder for HTML pages
 - Created `js` folder for JavaScript files
 
-**Completion Date:** 9 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 9 November 2026
 
 ### Project Update: Frontend Sign-Up Page Design and Development
 
@@ -211,10 +210,9 @@ Designed and successfully developed the frontend Sign-Up page based on the provi
 - Layout and styling
 - Flask backend integration
 
-**Completion Date:** 15 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 15 November 2026
 
-## Project Update: Frontend Top 10 High Scores Leaderboard Design and Development
+### Project Update: Frontend Top 10 High Scores Leaderboard Design and Development
 
 Successfully completed the frontend design and development of the Top 10 High Scores Leaderboard based on the approved paper prototype. The interface provides a clear and organized presentation of the top-performing players and their respective rankings, ensuring a user-friendly leaderboard experience.
 
@@ -227,10 +225,9 @@ Successfully completed the frontend design and development of the Top 10 High Sc
 - Visual styling and presentation
 - Flask backend integration
 
-**Completion Date:** 17 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 17 November 2026
 
-## Frontend Game Over Page Design and Implementation
+### Frontend Game Over Page Design and Implementation
 
 Completed the frontend design and initial implementation of the Game Over page based on the approved paper prototype.
 
@@ -242,10 +239,9 @@ Completed the frontend design and initial implementation of the Game Over page b
 - Functionality integration
 - Testing and final refinements
 
-**Completion Date:** 23 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 23 November 2026
 
-## Project Update: Sign-Up Page – Backend Integration
+### Project Update: Sign-Up Page – Backend Integration
 
 Successfully integrated the frontend Sign-Up page with the Flask backend. The registration process is now connected, and new player information is being successfully submitted and received by the backend.
 
@@ -256,10 +252,9 @@ Successfully integrated the frontend Sign-Up page with the Flask backend. The re
 - Backend data reception Successfully verified
 - Further validation and error handling Completed
 
-**Completion Date:** 26 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 26 November 2026
 
-## Project Update: Top 10 High-Scoring Players Leaderboard – Backend Integration
+### Project Update: Top 10 High-Scoring Players Leaderboard – Backend Integration
 
 Successfully implemented the Top 10 High-Scoring Players leaderboard by retrieving player information from the `users.json` file. Player records are sorted in descending order based on their scores, ensuring that only the ten highest-scoring players are displayed on the leaderboard.
 
@@ -270,10 +265,9 @@ Successfully implemented the Top 10 High-Scoring Players leaderboard by retrievi
 - Filtering and displaying the top 10 players
 - Leaderboard data integration
 
-**Completion Date:** 30 November 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 30 November 2026
 
-# Project Update: Sign-Up Page – Player Data Storage and Backend Enhancement
+### Project Update: Sign-Up Page – Player Data Storage and Backend Enhancement
 
 Successfully implemented the player data storage functionality in the Sign-Up system. The registration process now securely stores player information, including first name, last name, hashed password, score, and coin balance, in the `users.json` file. The data is permanently retained for future retrieval and use within the game.
 
@@ -285,10 +279,9 @@ Successfully implemented the player data storage functionality in the Sign-Up sy
 - Initial player coin balance saved in the json file
 - Permanent player data storage in `users.json`implemented
 
-**Completion Date:** 01 December 2026  
-**Responsible:** Santosh Nepali
+**Completion Date:** 01 December 2026
 
-## Project Update: Main Game – Automatic Mineral Spawning Implementation
+### Project Update: Main Game – Automatic Mineral Spawning Implementation
 
 Successfully implemented the automatic mineral spawning functionality in the main game. Minerals now continuously appear at random positions within the minefield at two-second intervals. The spawning mechanism maintains a maximum limit of 30 minerals on the game board, ensuring a consistent and engaging gameplay experience.
 
@@ -300,9 +293,14 @@ Successfully implemented the automatic mineral spawning functionality in the mai
 - Maximum mineral limit (30) is done
 - Integration with the main game has been done
 
-**Completion Date:** 04 December 2026  
-**Responsible:** Santosh Nepali| |
-| | |
+**Completion Date:** 04 December 2026
+
+**Implementation Status:**
+
+- Time Expiration: The game ends automatically when the allocated time runs out is completed
+- Target Achievement: The game ends automatically and also deactivate the operation when the player reaches the required target score within the available time is implemented
+
+**Completion Date:** 7 December 2026
 
 ## 8. Development and Collaboration
 
@@ -379,14 +377,6 @@ Implemented a countdown timer that continuously tracks the remaining gameplay ti
 Implemented a target-based progression mechanism that monitors the player's score during gameplay. When the player successfully reaches or exceeds the required target score within the allocated time, the game automatically transitions to deactivate mineral pop-up.
 
 Both game-ending conditions are successfully integrated into the game dynamics, providing players with two clear gameplay outcomes:
-
-**Implementation Status:**
-
-- Time Expiration: The game ends automatically when the allocated time runs out: Completed
-- Target Achievement: The game ends automatically and also deactivate the operation when the player reaches the required target score within the available time.: Completed
-
-**Completion Date:** 7 December 2026  
-**Responsible:** Santosh Nepali
 
 ## Mineral Improvements (07.12.2026), Gökhan Korkmaz
 

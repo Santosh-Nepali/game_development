@@ -115,5 +115,14 @@
         "password": "scrypt:32768:8:1$hegVIEd76ZCh8tV2$dc6408c3315a4f048a41d9e88e6c093939f75767f75496a99a432aa664a9c38dcd25b22e13e66e41eb097da3525a84e3a79dbaac08eebb2ee398c4dfe3042f55",
         "score": 750,
         "coins": 600
+    },
+    {
+        "id": 14,
+        "firstName": "Alireza",
+        "lastName": "Mohamady",
+        "email": "ali.rm997@gmail.com",
+        "password": "scrypt:32768:8:1$63SrtjfUP9GJBtzB$17e3d11df629fe5df7f041e7773e630bec4751d010f9a772b5e3ff487c0cd938f6e17ae97c1fe9bc65ffc666fd242c2e8e37d882e69ffe8d8631ffc879f37637",
+        "score": 0,
+        "coins": 0
     }
 ]

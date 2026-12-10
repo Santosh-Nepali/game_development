@@ -307,6 +307,9 @@ def top_10():
 def gameMain():
     return render_template("gameMain.html")
 
+@app.route("/success")
+def success():
+    return render_template("success.html")
 
 if __name__ == "__main__":
     create_users_file()

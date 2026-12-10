@@ -709,23 +709,26 @@ function endGame(reason) {
   // Pause the game
   state.paused = true;
 
-  if (reason === "target") {
-    showMessage("Congratulations! Level complete!");
+    const won = score >= targetScore;
 
-    // we can redirect to the next level here later
-  } else {
-    showMessage("Time is up! Game over!");
+  showMessage(
+    won
+      ? "Congratulations! You reached your target!"
+      : "Time is up! Game over!"
+  );
 
-    const params = new URLSearchParams({
-      level: currentLevel,
-      score: score,
-      target: targetScore,
-      coins: state.coins,
-    });
-    setTimeout(() => {
-      window.location.href = `/overgame?${params.toString()}`;
-    }, 1500);
-  }
+  const params = new URLSearchParams({
+    level: currentLevel,
+    score,
+    target: targetScore,
+    coins: state.coins,
+  });
+
+  const destination = won ? "/success" : "/overgame";
+
+  setTimeout(() => {
+    window.location.href = `${destination}?${params.toString()}`;
+  }, 1500);
 }
 // Start the timer when the game page loads
 window.miniminer.startTimer();

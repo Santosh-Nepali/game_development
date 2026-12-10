@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You Win – MiniMiner</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/success.css') }}"
+    />
+    <script
+      src="{{ url_for('static', filename='script/success.js') }}"
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <main class="success-board">
+      <img
+        class="logo"
+        src="{{ url_for('static', filename='assets/images/miniminer_logo.png') }}"
+        alt="MiniMiner"
+      />
+
+      <h1>YOU WIN!</h1>
+      <p class="subtitle">Target reached. Great mining!</p>
+
+      <dl class="results">
+        <div>
+          <dt>Level completed</dt>
+          <dd id="level">1</dd>
+        </div>
+        <div>
+          <dt>Final score</dt>
+          <dd id="score">0</dd>
+        </div>
+        <div>
+          <dt>Target score</dt>
+          <dd id="target">0</dd>
+        </div>
+        <div>
+          <dt>Coins collected</dt>
+          <dd id="coins">0</dd>
+        </div>
+      </dl>
+
+      <p class="coming-soon">More levels are coming soon!</p>
+
+      <nav class="actions" aria-label="Game results actions">
+        <a class="img-btn play-again" href="{{ url_for('gameMain') }}">
+          <img
+            src="{{ url_for('static', filename='assets/images/buttons/play_again_simple.webp') }}"
+            alt="Play Again"
+          />
+        </a>
+
+        <a class="img-btn" href="{{ url_for('main_menu') }}">
+          <img
+            src="{{ url_for('static', filename='assets/images/buttons/main_menu.webp') }}"
+            alt="Main Menu"
+          />
+        </a>
+
+        <a class="img-btn" href="{{ url_for('highscore') }}">
+          <img
+            src="{{ url_for('static', filename='assets/images/buttons/high_scores.webp') }}"
+            alt="High Scores"
+          />
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>

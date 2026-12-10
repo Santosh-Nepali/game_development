@@ -241,7 +241,7 @@ input:focus-visible {
 }
 
 .back-to-game img {
-  width: 90px;
+  width: 200px;
   height: auto;
   cursor: pointer;
   transition: transform 0.2s ease;

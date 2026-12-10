@@ -94,9 +94,9 @@
         "firstName": "G\u00f6khan",
         "lastName": "Korkmaz",
         "email": "test@test.com",
-        "password": "scrypt:32768:8:1$Qtv3yh0wCl0nlr0m$588aab8693da9aa0250b12d74b3c6eac5e1c44a2b3e4b7ab22e46f19b57b2cea99bfbb3e2797642b1cd6c982382848dc52c21116ab1fe3a6c45066f5a9e02770",
+        "password": "scrypt:32768:8:1$G8CYu3hgq28KEJb5$3bb5046b97e34d6d775c6b1b1f7132b15510e6d0453b5d7e3fe4e9f271a465d2e91c87bb6f1c057b26be82a79621494edd38511bf91703a863b74025635be64e",
         "score": 725,
-        "coins": 250
+        "coins": 625
     },
     {
         "id": 12,

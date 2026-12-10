@@ -203,9 +203,18 @@ input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 }
 
 .signup-panel .field input {
+  width: 100%;
   height: 56px;
   padding: 0 24px;
-  font-size: 16px;
+
+  border: none;
+  border-radius: 0;
+  background: transparent
+    url("../assets/images/textbox_login.webp")
+    center / 100% 100% no-repeat;
+
+  color: #3b1f0a;
+  font: 16px "Trebuchet MS", sans-serif;
 }
 
 .signup-panel .hint {
@@ -235,4 +244,44 @@ input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   }
 }
 
+.signup-panel .auth-actions button.img-btn {
+  flex: 1.1;
+}
 
+.signup-panel #message:empty {
+  display: none;
+}
+
+.signup-panel h1 {
+  margin-bottom: 18px;
+}
+
+.signup-panel .field {
+  margin-bottom: 12px;
+}
+
+.signup-panel .field label {
+  margin-bottom: 6px;
+}
+
+.signup-panel .check {
+  margin: 12px 0;
+}
+
+.signup-panel .auth-actions {
+  margin-top: 18px;
+}
+
+.signup-panel .switch {
+  margin-top: 16px;
+}
+
+.signup-panel #message:empty {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .panel.signup-panel {
+    padding: 115px 30px 55px;
+  }
+}

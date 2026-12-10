@@ -181,10 +181,9 @@ The project was developed collaboratively by a team of three members. Each membe
 |                | Backend development using Python and Flask, game logic, integration, scoring system and debugging. |
 | Gökhan Korkmaz | Game development, implementation of assigned features, testing and project collaboration.          |
 
-|---------------------------------------------------------------------------------------------------------------------|
-| Santosh |
-|---------------------------------------------------------------------------------------------------------------|
-| ## Project Update: Sign-Up Page – Project Structure and File Organization
+**Santosh**
+
+### Project Update: Sign-Up Page – Project Structure and File Organization
 
 Established the initial project structure for the Sign-Up page by organizing the application files into separate directories. The project was structured to improve code organization, maintainability, and ease of future development.
 
@@ -200,7 +199,7 @@ Established the initial project structure for the Sign-Up page by organizing the
 **Completion Date:** 9 November 2026  
 **Responsible:** Santosh Nepali
 
-## Project Update: Frontend Sign-Up Page Design and Development
+### Project Update: Frontend Sign-Up Page Design and Development
 
 Designed and successfully developed the frontend Sign-Up page based on the provided paper prototype. The implementation focused on translating the prototype into a functional, user-friendly interface that provides a clear and straightforward player registration experience.
 
@@ -274,7 +273,7 @@ Successfully implemented the Top 10 High-Scoring Players leaderboard by retrievi
 **Completion Date:** 30 November 2026  
 **Responsible:** Santosh Nepali
 
-## Project Update: Sign-Up Page – Player Data Storage and Backend Enhancement
+# Project Update: Sign-Up Page – Player Data Storage and Backend Enhancement
 
 Successfully implemented the player data storage functionality in the Sign-Up system. The registration process now securely stores player information, including first name, last name, hashed password, score, and coin balance, in the `users.json` file. The data is permanently retained for future retrieval and use within the game.
 

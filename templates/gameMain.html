@@ -223,11 +223,38 @@
 
       <output class="toast" id="toast" aria-live="polite"> </output>
     </main>
-    <dialog id="pause-menu">
-      <h2>PAUSED</h2>
-      <button id="resume">RESUME</button>
-      <button id="restart">RESTART</button>
+    <dialog id="pause-menu" aria-label="Game paused">
+      <div class="pause-actions">
+        <button type="button" id="resume">
+          <img
+            src="{{ url_for('static', filename='assets/images/buttons/resume.png') }}"
+            alt="Resume"
+          />
+       </button>
+
+        <button type="button" id="restart">
+         <img
+           src="{{ url_for('static', filename='assets/images/buttons/restart_game.png') }}"
+           alt="Restart Game"
+         />
+        </button>
+
+       <a href="{{ url_for('help_page') }}" target="_blank" rel="noopener">
+         <img
+            src="{{ url_for('static', filename='assets/images/buttons/how_to_play.webp') }}"
+           alt="How to Play — opens in a new tab"
+         />
+       </a>
+
+       <a href="{{ url_for('main_menu') }}">
+          <img
+            src="{{ url_for('static', filename='assets/images/buttons/main_menu.webp') }}"
+           alt="Exit to Main Menu"
+          />
+        </a>
+      </div>
     </dialog>
+    
     <dialog id="settings-menu">
       <h2>SETTINGS</h2>
       <label>

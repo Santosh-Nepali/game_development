@@ -95,8 +95,8 @@
         "lastName": "Korkmaz",
         "email": "test@test.com",
         "password": "scrypt:32768:8:1$G8CYu3hgq28KEJb5$3bb5046b97e34d6d775c6b1b1f7132b15510e6d0453b5d7e3fe4e9f271a465d2e91c87bb6f1c057b26be82a79621494edd38511bf91703a863b74025635be64e",
-        "score": 725,
-        "coins": 625
+        "score": 850,
+        "coins": 700
     },
     {
         "id": 12,
